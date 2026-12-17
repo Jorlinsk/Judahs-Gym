@@ -353,6 +353,30 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 9px; margin-top
 .guided-card .exercise-visual{margin:9px 0 0;}
 @media(min-width:700px){.exercise-visual{grid-template-columns:minmax(0,1fr) 108px;}.target-panel{flex-direction:column;justify-content:center;text-align:center;padding:8px;}.target-art{height:75px;max-width:98px;}.target-name{text-align:center;}.motion-art{max-height:180px;}.motion-labels{max-width:500px;margin-left:auto;margin-right:auto;}}
 
+/* Podcast Mode: focus on the next set and controls. */
+.podcast-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid #cbdcde;border-radius:12px;background:#fff;color:#385a6c;font-weight:800;font-size:12px;white-space:nowrap}
+.podcast-toggle[aria-pressed="true"]{background:#e2f4ec;border-color:#b8dcd1;color:#17685f}
+.podcast-mode .guided-headtop{gap:8px;align-items:center}
+.podcast-mode .guided-day{min-width:0}
+.podcast-mode .guided-title-row{margin:12px 0 10px}
+.podcast-mode .guided-title-row h2{font-size:clamp(24px,5vw,30px)}
+.podcast-mode .guided-card,.podcast-mode .guided-focus{padding:12px}
+.podcast-mode .guided-inputs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.podcast-mode .guided-adjust button{min-height:56px;min-width:44px}
+.podcast-mode .guided-adjust input{min-height:56px;font-size:24px}
+.podcast-mode .guided-setbar button{min-height:44px;padding:7px 12px;min-width:60px}
+.podcast-mode .rest-coach{margin:10px 0;padding:12px}
+.podcast-mode .rest-coach-time{font-size:42px}
+.podcast-mode .guided-navigation .btn{min-height:44px}
+.podcast-exercise-details{margin-top:12px}
+.podcast-exercise-details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#385a6c;font-size:13px;font-weight:750;gap:6px}
+.podcast-exercise-details>summary::before{content:'▸'}
+.podcast-exercise-details[open]>summary::before{content:'▾'}
+.podcast-status{font-size:11px;color:#61768b;line-height:1.3;margin:5px 0 0}
+.podcast-settings-check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:14px}
+.podcast-settings-check input{width:20px;height:20px;accent-color:#158477;flex:none}
+@media(max-width:390px){.podcast-mode .guided-headtop{flex-wrap:wrap}.podcast-mode .guided-adjust{gap:3px}.podcast-mode .guided-adjust button{min-width:36px;width:36px}.podcast-mode .guided-adjust input{font-size:20px}.podcast-mode .guided-inputs{gap:8px}.podcast-mode .guided-card{padding:9px}.podcast-mode .guided-focus{padding:10px}}
+@media(max-width:360px){.podcast-mode .guided-inputs{grid-template-columns:1fr}.podcast-mode .guided-adjust button{min-width:44px}.podcast-mode .guided-adjust input{font-size:24px}}
 </style>
 </head>
 <body>
@@ -369,8 +393,9 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 9px; margin-top
 <h3 id="gymSettingsTitle">Settings</h3><section class="settings-group"><h4>Profile</h4><div class="settings-profile"><select class="field" id="profileSelect" aria-label="Active profile"><option>My workouts</option></select><button class="btn" id="addProfile" type="button">+ Person</button></div><p class="settings-note">Weights and history are private to each profile.</p></section><section class="settings-group"><h4>Workout coach</h4>
 <div class="settings-section"><label class="fieldlabel" for="guideRestChoice">Rest between sets</label><select class="field" id="guideRestChoice"><option value="0">Off</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option></select></div>
 <div class="settings-section"><label class="fieldlabel" for="guideExerciseRestChoice">Rest between exercises</label><select class="field" id="guideExerciseRestChoice"><option value="0">Off</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option><option value="240">240 seconds</option></select></div>
-<div class="settings-section"><label class="fieldlabel" for="guideAudioMode">AirPods audio coach</label><select class="field" id="guideAudioMode"><option value="voice">Voice + chime</option><option value="chime">Chime only</option><option value="off">Silent</option></select></div>
-<div class="settings-section"><button type="button" class="audio-test" id="testGymAudio">▶ Test sound</button><p class="audio-hint">Keep the screen on for reliable AirPods cues.</p></div></section><section class="settings-group"><h4>Data &amp; sharing</h4><div class="settings-grid"><button type="button" class="btn" id="exportSettings">Export backup</button><button type="button" class="btn" id="importSettings">Import backup</button><button type="button" class="btn" id="shareRoutine">Share routine</button></div><p class="settings-note">Your data stays on this device. Back up occasionally.</p></section>
+<div class="settings-section"><label class="podcast-settings-check"><input type="checkbox" id="podcastModeSetting"> Podcast Mode</label><p class="audio-hint">Compact workout view, no spoken cues, and automatic resume.</p><div id="podcastOptions"><label class="fieldlabel" for="podcastAudio">Podcast audio</label><select class="field" id="podcastAudio"><option value="off">Silent (recommended)</option><option value="chime">Short rest-ready chime</option></select><label class="podcast-settings-check"><input type="checkbox" id="podcastKeepAwake"> Keep screen awake during workout</label><p class="audio-hint">Audio and screen wake are subject to iPhone and browser restrictions.</p></div></div>
+<div class="settings-section"><label class="fieldlabel" for="guideAudioMode">AirPods audio coach (standard mode)</label><select class="field" id="guideAudioMode"><option value="voice">Voice + chime</option><option value="chime">Chime only</option><option value="off">Silent</option></select></div>
+<div class="settings-section"><button type="button" class="audio-test" id="testGymAudio">▶ Test sound</button><p class="audio-hint">Test uses the current mode. Background cues are not guaranteed.</p></div></section><section class="settings-group"><h4>Data &amp; sharing</h4><div class="settings-grid"><button type="button" class="btn" id="exportSettings">Export backup</button><button type="button" class="btn" id="importSettings">Import backup</button><button type="button" class="btn" id="shareRoutine">Share routine</button></div><p class="settings-note">Your data stays on this device. Back up occasionally.</p></section>
 <div class="actions"><button type="button" class="btn accent" id="closeGymSettings">Done</button></div></dialog>
 <dialog id="orderDialog" aria-labelledby="orderTitle"><h3 id="orderTitle">Exercise order</h3><p><strong id="orderDayName"></strong> · Change the order for this day.</p><ol id="orderList" class="order-list"></ol><div class="actions"><button type="button" class="btn ghost" id="resetExerciseOrder">Reset order</button><button type="button" class="btn" id="cancelExerciseOrder">Cancel</button><button type="button" class="btn accent" id="saveExerciseOrder">Save order</button></div></dialog>
 <dialog id="personDialog"><form id="personForm"><h3>Add a personal profile</h3><p>Same routine, separate weights and history.</p><label for="personName" class="fieldlabel">Name</label><input id="personName" class="field" required maxlength="35" placeholder="e.g. David"><div class="actions"><button type="button" class="btn" id="personCancel">Cancel</button><button type="submit" class="btn accent">Create profile</button></div></form></dialog>
@@ -1230,23 +1255,64 @@ function exportBackup(){const data={app:'JudahsGym',profile:vault.people[profile
 async function importBackup(file){if(!file)return;try{const text=await file.text();const raw=JSON.parse(text);const d=raw.data??raw;if(!Array.isArray(d.history)||!Array.isArray(d.custom)||!d.drafts||typeof d.overrides!=='object')throw Error('Not a חבר באימון backup');if(!confirm(`Restore this backup? It will replace ${state.history.length} saved workout(s) on this device with ${d.history.length} from the backup.`))return;state={...clone(DEFAULT),...d};normaliseGuided();day=resumeWorkoutDay();persist();render();document.getElementById('migrationTip').classList.add('hide');toast('Backup restored.');}catch(e){toast(`Could not import: ${e.message}`);}finally{document.getElementById('importFile').value='';}}
 function setPage(p){page=p;document.getElementById('workoutPage').classList.toggle('hide',p!=='workout');document.getElementById('progressPage').classList.toggle('hide',p!=='progress');document.getElementById('navWorkout').classList.toggle('active',p==='workout');document.getElementById('navProgress').classList.toggle('active',p==='progress');document.getElementById('navWorkout').setAttribute('aria-pressed',String(p==='workout'));document.getElementById('navProgress').setAttribute('aria-pressed',String(p==='progress'));updateWorkoutView();if(p==='progress')renderProgress();}
 
-function defaultGuided(){return {active:false,day:'upper',id:null,index:0,restUntil:0,restLength:0,lastAction:null};}
+function defaultGuided(){return {active:false,day:'upper',id:null,index:0,restUntil:0,restLength:0,restFinished:false,lastAction:null};}
 function normaliseGuided(){
  state.nextUp=state.nextUp&&typeof state.nextUp==='object'?state.nextUp:{};
  state.nextLoads=state.nextLoads&&typeof state.nextLoads==='object'?state.nextLoads:{};
- state.prefs={upperFrontRaise:false,restSeconds:90,exerciseRestSeconds:120,audioMode:'voice',...(state.prefs||{})};
+ state.prefs={upperFrontRaise:false,restSeconds:90,exerciseRestSeconds:120,audioMode:'voice',podcastMode:profileId==='local',podcastAudio:'off',podcastKeepAwake:true,...(state.prefs||{})};
  state.guided={...defaultGuided(),...(state.guided||{})};
  if(!DAYS[state.guided.day])state.guided.day='upper';
  if(![0,30,45,60,90,120,180].includes(Number(state.prefs.restSeconds)))state.prefs.restSeconds=90;
  if(![0,60,90,120,180,240].includes(Number(state.prefs.exerciseRestSeconds)))state.prefs.exerciseRestSeconds=120;
  if(!['off','chime','voice'].includes(state.prefs.audioMode))state.prefs.audioMode='voice';
+ if(!['off','chime'].includes(state.prefs.podcastAudio))state.prefs.podcastAudio='off';
  if(state.guided.restUntil&&!state.guided.restLength)state.guided.restLength=state.prefs.restSeconds;
 }
+function podcastMode(){return !!state.prefs.podcastMode;}
+function effectiveAudioMode(){return podcastMode()?state.prefs.podcastAudio:state.prefs.audioMode;}
+function paintPodcastSettings(){
+ document.getElementById('podcastModeSetting').checked=podcastMode();
+ document.getElementById('podcastOptions').classList.toggle('hide',!podcastMode());
+ document.getElementById('podcastAudio').value=state.prefs.podcastAudio;
+ document.getElementById('podcastKeepAwake').checked=!!state.prefs.podcastKeepAwake;
+ document.getElementById('guideAudioMode').disabled=podcastMode();
+}
+function setPodcastMode(enabled){
+ guideFieldsSaveIfActive();state.prefs.podcastMode=!!enabled;
+ if(gymAudioContext&&effectiveAudioMode()==='off')gymAudioContext.suspend().catch(()=>{});
+ if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ persist();paintPodcastSettings();if(state.guided?.active&&page==='workout')renderGuided();updateWakeLock();
+ if(effectiveAudioMode()!=='off')armGymAudio();
+}
+let wakeLock=null,wakePending=false;
+function shouldKeepAwake(){return !!(state?.guided?.active&&page==='workout'&&podcastMode()&&state.prefs.podcastKeepAwake&&!document.hidden);}
+function paintWakeStatus(){
+ const el=document.getElementById('podcastWakeStatus');if(!el)return;
+ el.textContent=!state.prefs.podcastKeepAwake?'Screen wake off':wakeLock&&!wakeLock.released?'Screen stays awake':wakePending?'Keeping screen awake…':'Screen wake unavailable';
+}
+function releaseWakeLock(){
+ const lock=wakeLock;wakeLock=null;
+ if(lock&&!lock.released)lock.release().catch(()=>{});
+ paintWakeStatus();
+}
+async function updateWakeLock(){
+ if(!shouldKeepAwake()){releaseWakeLock();return;}
+ if((wakeLock&&!wakeLock.released)||wakePending){paintWakeStatus();return;}
+ if(!navigator.wakeLock?.request){paintWakeStatus();return;}
+ wakePending=true;paintWakeStatus();
+ try{
+  const lock=await navigator.wakeLock.request('screen');
+  if(!shouldKeepAwake()){await lock.release();return;}
+  wakeLock=lock;lock.addEventListener('release',()=>{if(wakeLock===lock)wakeLock=null;paintWakeStatus();});
+ }catch(e){/* Low power, background tabs and unsupported browsers may deny wake lock. */}
+ finally{wakePending=false;paintWakeStatus();}
+}
+function syncPodcastView(){document.getElementById('guidedPage').classList.toggle('podcast-mode',podcastMode());paintWakeStatus();}
 // Audio cues use the iPhone's currently selected output (AirPods if connected).
 // Web audio must be unlocked by a user gesture; iOS may suspend it on screen lock.
 let gymAudioContext=null, gymAudioArmed=false, lastCountdownSecond=null;
 function armGymAudio(){
- if(state.prefs.audioMode==='off')return;
+ if(effectiveAudioMode()==='off')return;
  try{
   const Ctor=window.AudioContext||window.webkitAudioContext;
   if(!Ctor)return;
@@ -1256,7 +1322,7 @@ function armGymAudio(){
  }catch(e){gymAudioArmed=false;}
 }
 function gymTone(freq=850,at=0,duration=.15,gain=.16){
- if(state.prefs.audioMode==='off'||!gymAudioContext||gymAudioContext.state!=='running')return;
+ if(effectiveAudioMode()==='off'||!gymAudioContext||gymAudioContext.state!=='running')return;
  try{
   const ctx=gymAudioContext,osc=ctx.createOscillator(),amp=ctx.createGain(),start=ctx.currentTime+at;
   osc.type='sine';osc.frequency.setValueAtTime(freq,start);
@@ -1266,29 +1332,31 @@ function gymTone(freq=850,at=0,duration=.15,gain=.16){
  }catch(e){}
 }
 function gymCue(kind='ready'){
- if(state.prefs.audioMode==='off'||!gymAudioArmed||document.hidden)return;
+ if(effectiveAudioMode()==='off'||!gymAudioArmed||document.hidden)return;
+ if(podcastMode()&&kind!=='ready')return;
+ if(podcastMode()){gymTone(800,0,.14,.09);return;}
  if(kind==='countdown')gymTone(630,0,.09,.075);
  else if(kind==='confirm')gymTone(660,0,.08,.065);
  else{gymTone(720,0,.14,.13);gymTone(960,.18,.22,.16);}
 }
 function gymSpeak(words){
- if(state.prefs.audioMode!=='voice'||!gymAudioArmed||document.hidden||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
+ if(effectiveAudioMode()!=='voice'||!gymAudioArmed||document.hidden||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
  try{
   window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(words);
   u.lang='en-US';u.rate=1.08;u.volume=1;window.speechSynthesis.speak(u);
  }catch(e){}
 }
 function gymNotifyReady(){
- if(state.prefs.audioMode==='off'||!gymAudioArmed||document.hidden)return;
+ if(effectiveAudioMode()==='off'||!gymAudioArmed||document.hidden)return;
  const p=guideCurrent();if(!p)return;
  const ex=getEx(p.id),arr=state.drafts[day]?.[p.id];if(!ex||!arr)return;
  gymCue('ready');gymSpeak(`Rest complete. ${ex.name}. Set ${p.index+1} of ${arr.length}. Let's go.`);
 }
 function gymTransitionToExercise(name){
- if(state.prefs.audioMode==='voice'&&gymAudioArmed)gymSpeak(`Next exercise: ${name}.`);
+ if(effectiveAudioMode()==='voice'&&gymAudioArmed)gymSpeak(`Next exercise: ${name}.`);
 }
 function gymTestAudio(){
- if(state.prefs.audioMode==='off'){toast('Choose Chime or Voice first.');return;}
+ if(effectiveAudioMode()==='off'){toast('Audio is silent in the current mode. Choose a chime first.');return;}
  armGymAudio();
  // Speech is started directly in the tap handler for iOS compatibility.
  gymSpeak('חבר באימון. Audio cues are on.');
@@ -1297,23 +1365,40 @@ function gymTestAudio(){
  else if(gymAudioContext)gymAudioContext.resume().then(fire).catch(()=>toast('Audio was blocked. Try tapping Test sound again.'));
  else toast('This browser does not support generated audio.');
 }
-function cancelRest(){state.guided.restUntil=0;state.guided.restLength=0;lastCountdownSecond=null;}
+function cancelRest(){state.guided.restUntil=0;state.guided.restLength=0;state.guided.restFinished=false;lastCountdownSecond=null;}
 function activePositions(){ensureDraft(day);return currentIds(day).flatMap(id=>(state.drafts[day][id]||[]).map((_,index)=>({id,index})));}
 function allGuideDone(){const seq=activePositions();return seq.length>0&&seq.every(p=>state.drafts[day][p.id]?.[p.index]?.done);}
 function findGuidePending(after=-1){const seq=activePositions();if(!seq.length)return null;for(let i=1;i<=seq.length;i++){const p=seq[(after+i)%seq.length];if(!state.drafts[day][p.id]?.[p.index]?.done)return p;}return null;}
 function guideCurrent(){const g=state.guided;const seq=activePositions();if(!seq.length)return null;if(!currentIds(day).includes(g.id)||!state.drafts[day][g.id]?.[g.index]){const p=findGuidePending()||seq[0];g.id=p.id;g.index=p.index;}return {id:g.id,index:g.index};}
 function startGuided(){normaliseGuided();armGymAudio();const g=state.guided;const changing=g.day!==day;g.active=true;g.review=false;g.day=day;if(changing){g.id=null;g.index=0;g.lastAction=null;cancelRest();}const pos=guideCurrent();if(!allGuideDone()&&pos&&state.drafts[day][pos.id][pos.index].done){const found=findGuidePending();if(found){g.id=found.id;g.index=found.index;}}persist();updateWorkoutView();window.scrollTo({top:0,behavior:'instant'});}
 function exitGuided(){guideFieldsSaveIfActive();if(state.guided){state.guided.active=false;cancelRest();}if('speechSynthesis' in window)window.speechSynthesis.cancel();persist();renderWorkout();updateWorkoutView();}
-function updateWorkoutView(){const isWorkout=page==='workout',guided=isWorkout&&!!state.guided?.active;document.getElementById('workoutContent').classList.toggle('hide',guided);document.getElementById('daynav').classList.toggle('hide',guided||!isWorkout);document.getElementById('guidedPage').classList.toggle('hide',!guided);updateFooter();document.getElementById('guidedActionbar').classList.toggle('hide',!guided);if(guided)renderGuided();else document.getElementById('floatingRest').classList.add('hide');}
+function updateWorkoutView(){const isWorkout=page==='workout',guided=isWorkout&&!!state.guided?.active;document.getElementById('workoutContent').classList.toggle('hide',guided);document.getElementById('daynav').classList.toggle('hide',guided||!isWorkout);document.getElementById('guidedPage').classList.toggle('hide',!guided);updateFooter();document.getElementById('guidedActionbar').classList.toggle('hide',!guided);if(guided)renderGuided();else document.getElementById('floatingRest').classList.add('hide');updateWakeLock();}
 function openGymSettings(){
  normaliseGuided();
  for(const [id,value] of [['guideRestChoice',state.prefs.restSeconds],['guideExerciseRestChoice',state.prefs.exerciseRestSeconds],['guideAudioMode',state.prefs.audioMode]]){
   document.getElementById(id).value=String(value);
  }
- document.getElementById('gymSettingsDialog').showModal();
+ paintPodcastSettings();document.getElementById('gymSettingsDialog').showModal();
 }
 function guideDoneStats(){const seq=activePositions();return {total:seq.length,done:seq.filter(p=>state.drafts[day][p.id]?.[p.index]?.done).length};}
-function guideFieldsSave(){const g=state.guided;if(!g?.id)return;const target=state.drafts[day]?.[g.id]?.[g.index];if(!target)return;const form=document.getElementById('guidedContent');for(const field of ['weight','reps']){const el=form.querySelector(`[data-guided-field="${field}"]`);if(el){const v=el.value.trim(),prior=target[field],next=v===''?null:Number(v);target[field]=next;if(field==='weight'&&next!==null&&Number.isFinite(next)&&next!==prior){const sets=state.drafts[day][g.id];for(let i=g.index+1;i<sets.length;i++){if(!sets[i].done&&(sets[i].weight==null||sets[i].weight===prior))sets[i].weight=next;}}}}persist();}
+function guideFieldsSave(){
+ const g=state.guided;if(!g?.active||!g.id||page!=='workout')return;
+ const target=state.drafts[day]?.[g.id]?.[g.index];if(!target)return;
+ const form=document.getElementById('guidedContent');let changed=false;
+ for(const field of ['weight','reps']){
+  const el=form.querySelector('[data-guided-field="'+field+'"]');if(!el)continue;
+  const v=el.value.trim(),prior=target[field],number=Number(v),next=v===''||!Number.isFinite(number)?null:number;
+  if(next===prior)continue;
+  if(field==='weight'&&!Object.hasOwn(el.dataset,'editBase'))el.dataset.editBase=prior===null?'':String(prior);
+  target[field]=next;changed=true;
+  if(field==='weight'&&next!==null){
+   const base=el.dataset.editBase===''?null:Number(el.dataset.editBase),sets=state.drafts[day][g.id];
+   for(let i=g.index+1;i<sets.length;i++){const item=sets[i];if(!item.done&&(item.weight==null||item.weight===prior||item.weight===base))item.weight=next;}
+  }
+ }
+ if(changed||!storageOK)persist();
+ if(!storageOK)toast('Draft could not be saved on this device. Export a backup before closing.');
+}
 function setGuideCursor(id,index){const g=state.guided;if(!state.drafts[day]?.[id]?.[index])return;guideFieldsSave();const changed=g.id!==id;if(changed)cancelRest();g.id=id;g.index=index;persist();renderGuided();if(changed)gymTransitionToExercise(getEx(id)?.name||'exercise');}
 function guideExercise(dir){guideFieldsSave();const ids=currentIds(day);const current=ids.indexOf(state.guided.id);if(current<0)return;const next=ids[(current+dir+ids.length)%ids.length];const arr=state.drafts[day][next];const index=Math.max(0,arr.findIndex(s=>!s.done));cancelRest();state.guided.id=next;state.guided.index=index;persist();renderGuided();gymTransitionToExercise(getEx(next)?.name||'exercise');}
 function adjustGuided(field,dir){const g=state.guided,s=state.drafts[day]?.[g.id]?.[g.index],ex=getEx(g.id);if(!s||!ex)return;guideFieldsSave();const old=s[field];s[field]=field==='weight'?adjustedWeight(ex,old,dir):Math.max(1,Math.round((Number(old??ex.min)+dir)*100)/100);if(field==='weight'){for(let i=g.index+1;i<state.drafts[day][g.id].length;i++){const next=state.drafts[day][g.id][i];if(!next.done&&(next.weight==null||next.weight===old))next.weight=s.weight;}}persist();renderGuided();}
@@ -1330,7 +1415,7 @@ function guideComplete(){armGymAudio();const g=state.guided;if(!g?.active)return
  if(next){
   const switching=next.id!==p.id;
   const seconds=Number(switching?state.prefs.exerciseRestSeconds:state.prefs.restSeconds)||0;
-  g.id=next.id;g.index=next.index;g.restType=switching?'exercise':'set';g.restLength=seconds;g.restUntil=seconds?Date.now()+seconds*1000:0;
+  g.id=next.id;g.index=next.index;g.restType=switching?'exercise':'set';g.restFinished=false;g.restLength=seconds;g.restUntil=seconds?Date.now()+seconds*1000:0;
   lastCountdownSecond=null;
   if(switching)gymTransitionToExercise(getEx(next.id)?.name||'exercise');
   if(!seconds)gymNotifyReady();
@@ -1341,12 +1426,12 @@ function guideError(message){const e=document.getElementById('guideValidation');
 function undoGuide(){const g=state.guided,a=g?.lastAction;if(!a||a.day!==day||!state.drafts[day]?.[a.id]?.[a.index])return;guideFieldsSave();state.drafts[day][a.id][a.index].done=false;g.id=a.id;g.index=a.index;g.lastAction=null;cancelRest();persist();renderGuided();toast('Set unmarked. You can edit it and complete it again.');}
 function timeRemaining(){return Math.max(0,Math.ceil(((state.guided?.restUntil||0)-Date.now())/1000));}
 function formatRest(sec){return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;}
-function refreshRest(){
+function refreshRest(quiet=false){
  const g=state.guided,clock=document.getElementById('guidedRestClock');if(!g)return;
  const until=g.restUntil||0,remaining=timeRemaining();
  if(clock)clock.textContent=remaining?formatRest(remaining):'Ready';
  const floating=document.getElementById('floatingRest'),floatingClock=document.getElementById('floatingRestClock');
- const visible=!!(g.active&&page==='workout'&&remaining>0);
+ const visible=!!(g.active&&page==='workout'&&remaining>0&&!podcastMode());
  floating.classList.toggle('hide',!visible);
  if(visible){
   floatingClock.textContent=formatRest(remaining);
@@ -1355,13 +1440,13 @@ function refreshRest(){
   document.getElementById('floatingRestNext').textContent=`Up next: ${name} · Set ${g.index+1}`;
  }
  const mainButton=document.getElementById('guidedPrimary');
- if(mainButton&&g.active&&!allGuideDone()){mainButton.disabled=remaining>0;mainButton.textContent=remaining>0?'Resting…':'✓ Complete set';}
+ if(mainButton&&g.active&&!allGuideDone()){mainButton.disabled=remaining>0;const label=remaining>0?(podcastMode()?'Rest · '+formatRest(remaining):'Resting…'):'✓ Complete set';if(mainButton.textContent!==label)mainButton.textContent=label;}
  const status=document.getElementById('restStatus');
- if(status)status.textContent=remaining?'Next set selected.':'Ready';
+ if(status)status.textContent=remaining?'Next set selected.':'Ready for set '+(g.index+1);
  const bar=document.getElementById('restProgressBar');
  if(bar)bar.style.width=remaining?Math.min(100,Math.max(0,100*remaining/Math.max(1,g.restLength||state.prefs.restSeconds)))+'%':'0%';
  if(until&&remaining===0){
-  cancelRest();persist();
+  cancelRest();g.restFinished=true;persist();
   // Don't play an out-of-date cue after returning from a locked/backgrounded phone.
   const coach=document.querySelector('.rest-coach');
   if(coach){
@@ -1369,24 +1454,24 @@ function refreshRest(){
    if(headline)headline.textContent='Rest complete';
    if(skip){skip.textContent='✓ Ready';skip.disabled=true;skip.style.opacity='.65';}
   }
-  if(!document.hidden&&Date.now()-until<3500)gymNotifyReady();
+  if(!quiet&&!document.hidden&&Date.now()-until<1500)gymNotifyReady();
  }else if(until&&remaining>0&&remaining<=3&&remaining!==lastCountdownSecond){
-  lastCountdownSecond=remaining;if(!document.hidden)gymCue('countdown');
+  lastCountdownSecond=remaining;if(!quiet&&!document.hidden)gymCue('countdown');
  }
 }
 function renderGuided(){if(!state.guided?.active)return;normaliseGuided();const g=state.guided;day=g.day;ensureDraft(day);const ids=currentIds(day),pos=guideCurrent(),stats=guideDoneStats(),finished=allGuideDone(),ratio=stats.total?Math.round(stats.done/stats.total*100):0,action=document.getElementById('guidedActionbar');
- let out=`<div class="guided-head"><div class="guided-headtop"><div class="guided-day">${esc(DAYS[day].label)}</div><button class="btn tiny ghost" type="button" id="guidedExit">☰ Full list</button></div><div class="guided-headtop"><span class="guided-count">${stats.done} / ${stats.total} sets</span><span class="guided-count">${ratio}%</span></div><div class="guided-track" role="progressbar" aria-label="Workout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ratio}"><div style="width:${ratio}%"></div></div></div>`;
+ let out=`<div class="guided-head"><div class="guided-headtop"><div class="guided-day">${esc(DAYS[day].label)}</div><div style="display:flex;gap:6px;align-items:center"><button type="button" class="podcast-toggle" id="togglePodcast" aria-pressed="${podcastMode()}">Podcast ${podcastMode()?'on':'off'}</button><button class="btn tiny ghost" type="button" id="guidedExit">☰ Full list</button></div></div><div class="guided-headtop"><span class="guided-count">${stats.done} / ${stats.total} sets</span><span class="guided-count">${ratio}%</span></div><div class="guided-track" role="progressbar" aria-label="Workout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ratio}"><div style="width:${ratio}%"></div></div>${podcastMode()?'<div class="podcast-status" id="podcastWakeStatus" role="status"></div>':''}</div>`;
  if(!ids.length){out+='<div class="empty">No exercises in this workout. Return to the list to add an exercise.</div>';}
  else if(finished&&!g.review){out+=`<div class="guided-finish"><div class="tick">✓</div><h3>Workout completed!</h3><p>${stats.done} sets · ${ids.length} exercises</p></div><div class="guided-navigation"><button type="button" class="btn" id="guidedRevisit">Review sets</button><button type="button" class="btn" id="guidedExitAlt">Back to full list</button></div>`;}
  else if(pos){const ex=getEx(pos.id),s=state.drafts[day][pos.id][pos.index],arr=state.drafts[day][pos.id],body=ex.unit==='bodyweight',exIndex=ids.indexOf(pos.id)+1,remaining=timeRemaining(),rest=state.prefs.restSeconds;
- out+=`<div class="guided-title-row"><div><h2>${esc(ex.name)}</h2><p>${exIndex}/${ids.length} exercises · ${esc(ex.muscle)} · ${ex.min}–${ex.max} reps</p></div><span class="guided-complete-chip">${arr.filter(x=>x.done).length}/${arr.length} sets</span></div>${remaining?`<div class="rest-coach" role="timer" aria-label="Rest countdown"><div class="rest-coach-top"><div><div class="rest-coach-kicker">${g.restType==='exercise'?'Rest before next exercise':'Rest between sets'}</div><div class="rest-coach-time" id="guidedRestClock">${formatRest(remaining)}</div><div class="rest-coach-description" id="restStatus">Next set selected.</div></div><button class="rest-skip" type="button" id="guidedSkipRest">Skip rest →</button></div><div class="rest-progress"><div id="restProgressBar" style="width:${100*remaining/Math.max(1,g.restLength||rest)}%"></div></div></div>`:`<div class="rest-status">✓ Ready for set ${pos.index+1}</div><span class="hide" id="guidedRestClock">Ready</span>`}<div class="guided-card" id="guidedSwipeArea"><div class="guided-setbar" aria-label="Choose a set">${arr.map((r,i)=>`<button type="button" data-guide-set="${i}" class="${r.done?'done-chip ':''}${pos.index===i?'selected-chip':''}" aria-pressed="${pos.index===i}">${r.done?'✓ ':''}Set ${i+1}</button>`).join('')}</div><div class="guided-focus"><div class="guided-focus-heading"><b>Set ${pos.index+1} of ${arr.length}</b><span>${s.done?'✓ Recorded':''}</span></div><div class="guided-inputs"><div><label class="guided-field-label" for="guidedWeight">WEIGHT ${body?'':'('+esc(ex.unit)+(!weightStack(ex)&&['lateral','front','curls','hammer','splitSquat'].includes(ex.id)?' / hand':'')+')'}</label>${body?'<div class="guided-bw">Bodyweight</div>':`<div class="guided-adjust"><button type="button" data-guide-adjust="weight" data-dir="-1" aria-label="Decrease weight">−</button><input id="guidedWeight" type="number" inputmode="decimal" min="0" step="any" data-guided-field="weight" value="${s.weight??''}" placeholder="${esc(ex.unit)}"><button type="button" data-guide-adjust="weight" data-dir="1" aria-label="Increase weight">+</button></div>`}</div><div><label class="guided-field-label" for="guidedReps">REPS</label><div class="guided-adjust"><button type="button" data-guide-adjust="reps" data-dir="-1" aria-label="Decrease reps">−</button><input id="guidedReps" type="number" inputmode="numeric" min="1" max="100" step="1" data-guided-field="reps" value="${s.reps??''}" placeholder="0"><button type="button" data-guide-adjust="reps" data-dir="1" aria-label="Increase reps">+</button></div></div></div><p id="guideValidation" class="guided-error hide" role="alert"></p></div>${visualPanel(ex)}${ex.note?`<div class="note">${esc(ex.note)}</div>`:''}</div>`;
+ out+=`<div class="guided-title-row"><div><h2>${esc(ex.name)}</h2><p>${exIndex}/${ids.length} exercises · ${esc(ex.muscle)} · ${ex.min}–${ex.max} reps</p></div><span class="guided-complete-chip">${arr.filter(x=>x.done).length}/${arr.length} sets</span></div>${remaining?`<div class="rest-coach" role="timer" aria-label="Rest countdown"><div class="rest-coach-top"><div><div class="rest-coach-kicker">${g.restType==='exercise'?'Rest before next exercise':'Rest between sets'}</div><div class="rest-coach-time" id="guidedRestClock">${formatRest(remaining)}</div><div class="rest-coach-description" id="restStatus">Next set selected.</div></div><button class="rest-skip" type="button" id="guidedSkipRest">Skip rest →</button></div><div class="rest-progress"><div id="restProgressBar" style="width:${100*remaining/Math.max(1,g.restLength||rest)}%"></div></div></div>`:`<div class="rest-status">${g.restFinished||g.restUntil?'✓ Rest complete · ':'✓ '}Ready for set ${pos.index+1}</div><span class="hide" id="guidedRestClock">Ready</span>`}<div class="guided-card" id="guidedSwipeArea"><div class="guided-setbar" aria-label="Choose a set">${arr.map((r,i)=>`<button type="button" data-guide-set="${i}" class="${r.done?'done-chip ':''}${pos.index===i?'selected-chip':''}" aria-pressed="${pos.index===i}">${r.done?'✓ ':''}Set ${i+1}</button>`).join('')}</div><div class="guided-focus"><div class="guided-focus-heading"><b>Set ${pos.index+1} of ${arr.length}</b><span>${s.done?'✓ Recorded':''}</span></div><div class="guided-inputs"><div><label class="guided-field-label" for="guidedWeight">WEIGHT ${body?'':'('+esc(ex.unit)+(!weightStack(ex)&&['lateral','front','curls','hammer','splitSquat'].includes(ex.id)?' / hand':'')+')'}</label>${body?'<div class="guided-bw">Bodyweight</div>':`<div class="guided-adjust"><button type="button" data-guide-adjust="weight" data-dir="-1" aria-label="Decrease weight">−</button><input id="guidedWeight" type="number" inputmode="decimal" min="0" step="any" data-guided-field="weight" value="${s.weight??''}" placeholder="${esc(ex.unit)}"><button type="button" data-guide-adjust="weight" data-dir="1" aria-label="Increase weight">+</button></div>`}</div><div><label class="guided-field-label" for="guidedReps">REPS</label><div class="guided-adjust"><button type="button" data-guide-adjust="reps" data-dir="-1" aria-label="Decrease reps">−</button><input id="guidedReps" type="number" inputmode="numeric" min="1" max="100" step="1" data-guided-field="reps" value="${s.reps??''}" placeholder="0"><button type="button" data-guide-adjust="reps" data-dir="1" aria-label="Increase reps">+</button></div></div></div><p id="guideValidation" class="guided-error hide" role="alert"></p></div>${podcastMode()?`<details class="podcast-exercise-details"><summary>Exercise guide</summary>${visualPanel(ex)}${ex.note?`<div class="note">${esc(ex.note)}</div>`:''}</details>`:`${visualPanel(ex)}${ex.note?`<div class="note">${esc(ex.note)}</div>`:''}`}</div>`;
  out+=`${nextUpMarkup(ex,arr,true)}<div class="guided-navigation"><button class="btn" id="guidedPrevious" type="button">← Previous</button><span>Swipe to switch</span><button class="btn" id="guidedNext" type="button">Next →</button></div>`;
  }
- document.getElementById('guidedContent').innerHTML=out;
+ document.getElementById('guidedContent').innerHTML=out;syncPodcastView();
  const primary=document.getElementById('guidedPrimary');primary.textContent=finished?'Finish & save':'✓ Complete set';primary.disabled=!ids.length;
  document.getElementById('guidedFinish').classList.toggle('hide',finished);
  document.getElementById('guidedUndo').disabled=!g.lastAction;document.getElementById('guidedUndo').style.opacity=g.lastAction?'1':'.45';
- refreshRest();}
+ refreshRest(true);}
 
 function sessionsFor(id){return state.history.flatMap(s=>{const e=s.entries.find(e=>e.id===id);if(!e)return [];const done=e.sets.filter(x=>x.done);if(!done.length)return [];return [{date:s.date,day:s.day,sets:done,weight:done.reduce((best,x)=>Math.max(best,Number(x.weight??0)),0),reps:done.map(x=>x.reps)}];});}
 function svgChart(points,unit){if(points.length<2)return '<p>Save at least two sessions with this exercise to see a trend line.</p>';const values=points.slice(-12).map(p=>p.weight),min=Math.min(...values),max=Math.max(...values),span=Math.max(1,max-min),W=600,H=205,left=35,right=20,top=16,bottom=35;let xy=values.map((v,i)=>[left+i*(W-left-right)/Math.max(1,values.length-1),top+(max-v)/span*(H-top-bottom)]);let line=xy.map((p,i)=>(i?'L':'M')+p.join(',')).join(' ');let guides=[0,0.5,1].map(t=>{let y=top+t*(H-top-bottom),v=max-t*span;return `<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="#e4e9ed"/><text x="${left-8}" y="${y+4}" text-anchor="end" class="chartlabel">${fmt(v)}</text>`;}).join('');let dots=xy.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#188b7e"><title>${fmt(values[i])} ${esc(unit)} · ${datestr(points.slice(-12)[i].date)}</title></circle>`).join('');return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Recorded top set weight trend: ${values.map(v=>`${v} ${unit}`).join(', ')}">${guides}<path d="${line}" stroke="#188b7e" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>${dots}<text x="${W-right}" y="${H-7}" class="chartlabel" text-anchor="end">Last ${values.length} sessions · top set ${esc(unit)}</text></svg>`;}
@@ -1412,6 +1497,7 @@ function handleClick(ev){const b=ev.target.closest('button');if(!b)return;
  if(b.id==='closeGymSettings'){document.getElementById('gymSettingsDialog').close();return;}
  if(b.dataset.guideSet!==undefined){setGuideCursor(state.guided.id,Number(b.dataset.guideSet));return;}
  if(b.dataset.guideAdjust){adjustGuided(b.dataset.guideAdjust,Number(b.dataset.dir));return;}
+ if(b.id==='togglePodcast'){setPodcastMode(!podcastMode());return;}
  if(b.id==='startGuided'){startGuided();return;}
  if(b.id==='guidedExit'||b.id==='guidedExitAlt'){exitGuided();return;}
  if(b.id==='guidedFinish'){finishGuidedEarly();return;}
@@ -1420,20 +1506,22 @@ function handleClick(ev){const b=ev.target.closest('button');if(!b)return;
  if(b.id==='guidedNext'){guideExercise(1);return;}
  if(b.id==='guidedPrevious'){guideExercise(-1);return;}
  if(b.id==='guidedRevisit'){const p=activePositions()[0];if(p){state.guided.review=true;state.guided.id=p.id;state.guided.index=p.index;persist();renderGuided();}return;}
- if(b.id==='guidedSkipRest'||b.id==='floatingSkipRest'){cancelRest();persist();renderGuided();gymNotifyReady();return;}
+ if(b.id==='guidedSkipRest'||b.id==='floatingSkipRest'){guideFieldsSaveIfActive();cancelRest();state.guided.restFinished=true;persist();renderGuided();if(!podcastMode())gymNotifyReady();return;}
  if(b.id==='testGymAudio'){gymTestAudio();return;}
 if(b.dataset.day){day=b.dataset.day;renderWorkout();return;}if(b.dataset.edit){openEdit(b.dataset.edit);return;}if(b.dataset.adjust){adjustAll(b.dataset.adjust,Number(b.dataset.direction));return;}if(b.dataset.repsAdjust){adjustReps(b.dataset.repsAdjust,Number(b.dataset.direction));return;}if(b.dataset.apply){applySuggestion(b.dataset.apply);return;}if(b.dataset.all){markAll(b.dataset.all);return;}if(b.dataset.swap){state.prefs.upperFrontRaise=!state.prefs.upperFrontRaise;persist();renderWorkout();return;}if(b.dataset.delete){const s=state.history.find(x=>x.id===b.dataset.delete);if(s&&confirm(`Delete ${DAYS[s.day]?.label??s.day} from ${datestr(s.date)}?`)){state.history=state.history.filter(x=>x.id!==s.id);persist();renderProgress();toast('Workout deleted.');}return;}
  const id=b.id; if(id==='addProfile'){document.getElementById('gymSettingsDialog').close();document.getElementById('personDialog').showModal();return;}if(id==='personCancel'){document.getElementById('personDialog').close();return;}if(id==='shareRoutine'){document.getElementById('gymSettingsDialog').close();showShare();return;}if(id==='shareClose'){document.getElementById('shareDialog').close();return;}if(id==='copyShare'){copyShare();return;}if(id==='navWorkout'){setPage('workout');return;}if(id==='navProgress'){guideFieldsSaveIfActive();setPage('progress');return;}if(id==='markAll'){markAll(null);return;}if(id==='resetDraft'){resetDraft();return;}if(id==='addExercise'){document.getElementById('addForm').reset();document.getElementById('addDialog').showModal();return;}if(id==='editorCancel'){document.getElementById('editor').close();return;}if(id==='addCancel'){document.getElementById('addDialog').close();return;}if(id==='saveSession'){saveSession();return;}if(id==='exportWorkout'||id==='exportProgress'){exportBackup();return;}if(id==='importWorkout'||id==='importProgress'){document.getElementById('importFile').click();return;}if(id==='backToWorkout'){setPage('workout');return;}}
-function bind(){document.addEventListener('click',handleClick);document.addEventListener('change',ev=>{if(ev.target.matches('[data-id][data-index][data-field]'))updateSet(ev.target);if(ev.target.matches('[data-guided-field]'))guideFieldsSave();if(ev.target.id==='guideRestChoice'){state.prefs.restSeconds=Number(ev.target.value);persist();if(state.guided?.active)renderGuided();}
+function bind(){document.addEventListener('click',handleClick);document.addEventListener('input',ev=>{if(state.guided?.active&&page==='workout'&&ev.target.matches('[data-guided-field]'))guideFieldsSave();else if(ev.target.matches('[data-id][data-index][data-field]:not([type=checkbox])'))updateSet(ev.target);});document.addEventListener('change',ev=>{if(ev.target.matches('[data-id][data-index][data-field]'))updateSet(ev.target);if(ev.target.matches('[data-guided-field]')){guideFieldsSave();delete ev.target.dataset.editBase;}if(ev.target.id==='guideRestChoice'){state.prefs.restSeconds=Number(ev.target.value);persist();if(state.guided?.active)renderGuided();}
  if(ev.target.id==='guideExerciseRestChoice'){state.prefs.exerciseRestSeconds=Number(ev.target.value);persist();if(state.guided?.active)renderGuided();}
- if(ev.target.id==='guideAudioMode'){state.prefs.audioMode=ev.target.value;if(state.prefs.audioMode!=='off')armGymAudio();else if('speechSynthesis' in window)window.speechSynthesis.cancel();persist();if(state.guided?.active)renderGuided();}if(ev.target.id==='exSelector'){selectedExercise=ev.target.value;renderProgress();}if(ev.target.id==='profileSelect'){guideFieldsSaveIfActive();document.getElementById('gymSettingsDialog').close();switchProfile(ev.target.value);}if(ev.target.id==='importFile')importBackup(ev.target.files[0]);});
+ if(ev.target.id==='podcastModeSetting'){setPodcastMode(ev.target.checked);return;}if(ev.target.id==='podcastAudio'){state.prefs.podcastAudio=ev.target.value;persist();if(effectiveAudioMode()!=='off')armGymAudio();else if(gymAudioContext)gymAudioContext.suspend().catch(()=>{});return;}if(ev.target.id==='podcastKeepAwake'){state.prefs.podcastKeepAwake=ev.target.checked;persist();updateWakeLock();return;}
+ if(ev.target.id==='guideAudioMode'){state.prefs.audioMode=ev.target.value;if(effectiveAudioMode()!=='off')armGymAudio();else if('speechSynthesis' in window)window.speechSynthesis.cancel();persist();if(state.guided?.active)renderGuided();}if(ev.target.id==='exSelector'){selectedExercise=ev.target.value;renderProgress();}if(ev.target.id==='profileSelect'){guideFieldsSaveIfActive();document.getElementById('gymSettingsDialog').close();switchProfile(ev.target.value);}if(ev.target.id==='importFile')importBackup(ev.target.files[0]);});
  let swipeStart=null;
  document.getElementById('guidedPage').addEventListener('touchstart',e=>{const card=e.target.closest('#guidedSwipeArea');if(!card||e.target.closest('button,input,select'))return;const t=e.changedTouches[0];swipeStart={x:t.clientX,y:t.clientY};},{passive:true});
  document.getElementById('guidedPage').addEventListener('touchend',e=>{if(!swipeStart)return;const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)guideExercise(dx<0?1:-1);},{passive:true});
  document.getElementById('guidedPage').addEventListener('touchcancel',()=>swipeStart=null,{passive:true});
- document.getElementById('editMode').addEventListener('change',updateWeightEditor);document.getElementById('editUnit').addEventListener('change',updateWeightEditor);document.getElementById('editorForm').addEventListener('submit',updateEdit);document.getElementById('addForm').addEventListener('submit',addExercise);document.getElementById('personForm').addEventListener('submit',makePerson);window.addEventListener('pagehide',persist);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){lastCountdownSecond=null;}else if(state.guided?.active&&page==='workout'){refreshRest();}});
- setInterval(()=>{if(state.guided?.active&&page==='workout')refreshRest();},350);}
+ document.getElementById('editMode').addEventListener('change',updateWeightEditor);document.getElementById('editUnit').addEventListener('change',updateWeightEditor);document.getElementById('editorForm').addEventListener('submit',updateEdit);document.getElementById('addForm').addEventListener('submit',addExercise);document.getElementById('personForm').addEventListener('submit',makePerson);window.addEventListener('pagehide',()=>{guideFieldsSaveIfActive();persist();releaseWakeLock();});
+ window.addEventListener('pageshow',()=>{if(state.guided?.active&&page==='workout')refreshRest(true);updateWakeLock();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){guideFieldsSaveIfActive();persist();lastCountdownSecond=null;releaseWakeLock();if(podcastMode()&&gymAudioContext)gymAudioContext.suspend().catch(()=>{});}else{if(state.guided?.active&&page==='workout')refreshRest(true);updateWakeLock();if(podcastMode()&&effectiveAudioMode()==='chime'&&state.guided?.active&&page==='workout')armGymAudio();}});
+ setInterval(()=>{if(state.guided?.active&&page==='workout')refreshRest(document.hidden);},350);}
 load();showMigrationTipOnFreshPagesSite();bind();render();document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js-ready");
 </script>
 </body>
