@@ -1012,6 +1012,13 @@ function visualPanel(ex){
 
 const DEFAULT = {schema:1,custom:[],overrides:{},history:[],drafts:{},nextUp:{},nextLoads:{},exerciseOrder:{},prefs:{upperFrontRaise:false,restSeconds:90,exerciseRestSeconds:120,audioMode:"voice"},guided:{active:false,day:'upper',id:null,index:0,restUntil:0,lastAction:null}};
 let state, day='upper', page='workout', storageOK=true, toastTimer;
+const WORKOUT_ROTATION=['upper','legs','full'];
+function nextWorkoutDay(completedDay){return WORKOUT_ROTATION[(WORKOUT_ROTATION.indexOf(completedDay)+1)%WORKOUT_ROTATION.length];}
+function resumeWorkoutDay(){
+ if(state.guided?.active&&WORKOUT_ROTATION.includes(state.guided.day))return state.guided.day;
+ const last=state.history.slice().reverse().find(session=>WORKOUT_ROTATION.includes(session?.day));
+ return nextWorkoutDay(last?.day);
+}
 
 const PROFILE_KEY='judahs-gym-profiles-v3';
 let vault, profileId='local';
@@ -1025,13 +1032,13 @@ function renderProfiles(){
  shortcut.textContent=safePersonName(vault.people[profileId]?.name)+' ▾';
  shortcut.classList.toggle('hide',Object.keys(vault.people).length===1&&profileId==='local');
 }
-function switchProfile(id){if(!vault.people[id])return;persist();profileId=id;vault.active=id;state=vault.people[id].data;normaliseGuided();day=state.guided.active&&DAYS[state.guided.day]?state.guided.day:'upper';page='workout';persist();render();renderProfiles();toast(`Switched to ${vault.people[id].name}.`);}
+function switchProfile(id){if(!vault.people[id])return;persist();profileId=id;vault.active=id;state=vault.people[id].data;normaliseGuided();day=resumeWorkoutDay();page='workout';persist();render();renderProfiles();toast(`Switched to ${vault.people[id].name}.`);}
 function makePerson(ev){ev.preventDefault();const name=document.getElementById('personName').value.trim();if(!name)return;const id=`person-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;vault.people[id]={name:safePersonName(name),data:freshState()};document.getElementById('personDialog').close();document.getElementById('personForm').reset();switchProfile(id);toast(`${name}'s workout profile is ready.`);}
 function showShare(){const url=document.getElementById('shareUrl'),status=document.getElementById('shareStatus');let hosted=/^https?:$/.test(location.protocol);url.value=hosted?location.origin+location.pathname+'?template=1':'';status.innerHTML=hosted?'<strong>Private by default</strong>The link shares the default routine, not your weights or history.':'<strong>Publish the site first</strong>This is a downloaded HTML file. Open the published GitHub Pages website in Safari, then use its address to share.';document.getElementById('copyShare').disabled=!hosted;document.getElementById('shareDialog').showModal();}
 async function copyShare(){const url=document.getElementById('shareUrl').value;if(!url)return;try{await navigator.clipboard.writeText(url);toast('Website link copied.');document.getElementById('shareDialog').close();}catch(e){document.getElementById('shareUrl').select();toast('Select and copy the link above.');}}
 
 function clone(x){ return JSON.parse(JSON.stringify(x)); }
-function load(){try{const saved=localStorage.getItem(PROFILE_KEY);if(saved){vault=JSON.parse(saved);if(!vault.people||!Object.keys(vault.people).length)throw Error('Invalid profiles');}else{const old=localStorage.getItem(KEY);const fromShare=new URLSearchParams(location.search).get('template')==='1';let imported=old?{...clone(DEFAULT),...JSON.parse(old)}:(fromShare?freshState():clone(DEFAULT));if(!Array.isArray(imported.history)||!Array.isArray(imported.custom)||typeof imported.drafts!=='object')imported=clone(DEFAULT);vault=blankVault(imported);}profileId=vault.people[vault.active]?vault.active:Object.keys(vault.people)[0];state=vault.people[profileId].data;if(!Array.isArray(state.history)||!Array.isArray(state.custom)||typeof state.drafts!=='object')throw Error('Invalid workout data');}catch(e){vault=blankVault();profileId='local';state=vault.people.local.data;storageOK=false;} normaliseGuided();if(state.guided.active&&DAYS[state.guided.day])day=state.guided.day;renderProfiles();}
+function load(){try{const saved=localStorage.getItem(PROFILE_KEY);if(saved){vault=JSON.parse(saved);if(!vault.people||!Object.keys(vault.people).length)throw Error('Invalid profiles');}else{const old=localStorage.getItem(KEY);const fromShare=new URLSearchParams(location.search).get('template')==='1';let imported=old?{...clone(DEFAULT),...JSON.parse(old)}:(fromShare?freshState():clone(DEFAULT));if(!Array.isArray(imported.history)||!Array.isArray(imported.custom)||typeof imported.drafts!=='object')imported=clone(DEFAULT);vault=blankVault(imported);}profileId=vault.people[vault.active]?vault.active:Object.keys(vault.people)[0];state=vault.people[profileId].data;if(!Array.isArray(state.history)||!Array.isArray(state.custom)||typeof state.drafts!=='object')throw Error('Invalid workout data');}catch(e){vault=blankVault();profileId='local';state=vault.people.local.data;storageOK=false;} normaliseGuided();day=resumeWorkoutDay();renderProfiles();}
 function showMigrationTipOnFreshPagesSite(){
  try {
   if(!location.hostname.endsWith('.github.io'))return;
@@ -1200,10 +1207,12 @@ function saveSession(){let {done,total}=countDone();if(!done){if(!confirm(`No se
  const entries=currentIds(day).map(id=>({id,sets:clone(state.drafts[day][id])})).filter(e=>e.sets.some(s=>s.done));
  const invalid=entries.some(e=>e.sets.some(s=>s.done&&(s.reps===null||!Number.isFinite(Number(s.reps))||Number(s.reps)<1)));
  if(invalid){toast('Add reps for every checked set before saving.');return;}
- const date=new Date().toISOString(),label=DAYS[day].label;
+ const date=new Date().toISOString(),completedDay=day,label=DAYS[completedDay].label,nextDay=nextWorkoutDay(completedDay),beforeSave=clone(state);
  state.history.push({id:`s${Date.now()}-${Math.random().toString(36).slice(2,7)}`,day,date,entries});
  applyPlannedIncreases(entries);
- delete state.drafts[day];ensureDraft(day);if(state.guided)state.guided={...defaultGuided(),active:false,day};persist();render();toast(`${label} saved! Your next workout will use these numbers.`);window.scrollTo({top:0,behavior:'smooth'});
+ delete state.drafts[completedDay];ensureDraft(completedDay);if(state.guided)state.guided={...defaultGuided(),active:false,day:nextDay};persist();
+ if(!storageOK){state=beforeSave;vault.people[profileId].data=state;render();toast('Could not save. Your workout is still open. Retry or export a backup.');return;}
+ day=nextDay;page='workout';render();toast(`${label} saved! Next: ${DAYS[day].label}.`);window.scrollTo({top:0,behavior:'smooth'});
 }
 function updateWeightEditor(){
  const body=document.getElementById('editUnit').value==='bodyweight',mode=document.getElementById('editMode'),fixed=!body&&mode.value==='fixed';
@@ -1218,7 +1227,7 @@ function updateEdit(ev){ev.preventDefault();const id=document.getElementById('ed
  persist();document.getElementById('editor').close();renderWorkout();toast('Exercise updated.');}
 function addExercise(ev){ev.preventDefault();const f=x=>document.getElementById(x).value,id=`custom-${Date.now()}`;state.custom.push({id,name:f('addName').trim(),muscle:f('addMuscle'),days:[day],sets:Number(f('addSets')),min:Number(f('addReps')),max:Number(f('addReps')),reps:Number(f('addReps')),weight:f('addWeight')===''?null:Number(f('addWeight')),unit:f('addUnit'),step:2.5,note:''});persist();document.getElementById('addDialog').close();renderWorkout();toast('Exercise added.');}
 function exportBackup(){const data={app:'JudahsGym',profile:vault.people[profileId].name,exportedAt:new Date().toISOString(),data:state};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`chaver-bimun-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Backup downloaded. Keep it in Files or iCloud.');}
-async function importBackup(file){if(!file)return;try{const text=await file.text();const raw=JSON.parse(text);const d=raw.data??raw;if(!Array.isArray(d.history)||!Array.isArray(d.custom)||!d.drafts||typeof d.overrides!=='object')throw Error('Not a חבר באימון backup');if(!confirm(`Restore this backup? It will replace ${state.history.length} saved workout(s) on this device with ${d.history.length} from the backup.`))return;state={...clone(DEFAULT),...d};persist();render();document.getElementById('migrationTip').classList.add('hide');toast('Backup restored.');}catch(e){toast(`Could not import: ${e.message}`);}finally{document.getElementById('importFile').value='';}}
+async function importBackup(file){if(!file)return;try{const text=await file.text();const raw=JSON.parse(text);const d=raw.data??raw;if(!Array.isArray(d.history)||!Array.isArray(d.custom)||!d.drafts||typeof d.overrides!=='object')throw Error('Not a חבר באימון backup');if(!confirm(`Restore this backup? It will replace ${state.history.length} saved workout(s) on this device with ${d.history.length} from the backup.`))return;state={...clone(DEFAULT),...d};normaliseGuided();day=resumeWorkoutDay();persist();render();document.getElementById('migrationTip').classList.add('hide');toast('Backup restored.');}catch(e){toast(`Could not import: ${e.message}`);}finally{document.getElementById('importFile').value='';}}
 function setPage(p){page=p;document.getElementById('workoutPage').classList.toggle('hide',p!=='workout');document.getElementById('progressPage').classList.toggle('hide',p!=='progress');document.getElementById('navWorkout').classList.toggle('active',p==='workout');document.getElementById('navProgress').classList.toggle('active',p==='progress');document.getElementById('navWorkout').setAttribute('aria-pressed',String(p==='workout'));document.getElementById('navProgress').setAttribute('aria-pressed',String(p==='progress'));updateWorkoutView();if(p==='progress')renderProgress();}
 
 function defaultGuided(){return {active:false,day:'upper',id:null,index:0,restUntil:0,restLength:0,lastAction:null};}
