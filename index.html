@@ -1203,8 +1203,34 @@ function getSuggestion(ex){const prev=lastEntry(ex.id);if(!prev)return null;cons
  }}
  return {type:'reps',text:'Keep weight; aim for one more clean rep'};
 }
-function makeDraftSets(id){const ex=getEx(id),last=lastEntry(id);let sets=[];for(let i=0;i<ex.sets;i++){const s=last?.entry.sets[i];sets.push({weight:ex.unit==='bodyweight'?null:(state.nextLoads?.[id]??s?.weight??ex.weight??null),reps:s?.reps??ex.reps??ex.min,done:false});}return sets;}
-function ensureDraft(d){state.drafts[d]??={};for(const id of currentIds(d)){if(!state.drafts[d][id])state.drafts[d][id]=makeDraftSets(id);const ex=getEx(id);const arr=state.drafts[d][id];while(arr.length<ex.sets)arr.push({weight:arr.at(-1)?.weight??ex.weight??null,reps:ex.reps??ex.min,done:false});if(arr.length>ex.sets)arr.length=ex.sets;}}
+// Keep generated drafts in sync without overwriting an in-progress exercise.
+function makeDraftSets(id){const ex=getEx(id),last=lastEntry(id),completed=last?.entry.sets.filter(s=>s.done)||[],fallback=completed.at(-1);let sets=[];for(let i=0;i<ex.sets;i++){const s=last?.entry.sets[i]?.done?last.entry.sets[i]:fallback;sets.push({weight:ex.unit==='bodyweight'?null:(state.nextLoads?.[id]??s?.weight??ex.weight??null),reps:s?.reps??ex.reps??ex.min,done:false});}return sets;}
+function sameDraft(a,b){return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((s,i)=>s.done===b[i].done&&s.weight===b[i].weight&&s.reps===b[i].reps);}
+function legacyGeneratedDraft(id,arr){
+ const ex=getEx(id);if(!ex||arr.some(s=>s.done))return false;
+ const matches=sets=>arr.every((s,i)=>s.weight===(sets[i]?.weight??ex.weight??null)&&s.reps===(sets[i]?.reps??ex.reps??ex.min));
+ if(matches([]))return true;
+ return state.history.some(session=>{const entry=session.entries?.find(e=>e.id===id&&e.sets.some(s=>s.done));return entry&&matches(entry.sets);});
+}
+function ensureDraft(d){
+ state.drafts[d]??={};state.draftBaselines??={};state.draftBaselines[d]??={};
+ for(const id of currentIds(d)){
+  const baselines=state.draftBaselines[d];
+  if(!state.drafts[d][id]){state.drafts[d][id]=makeDraftSets(id);baselines[id]=clone(state.drafts[d][id]);}
+  else if(!Object.hasOwn(baselines,id)){
+   // Old versions had no edit markers. Only recognize drafts that match a former generated value.
+   baselines[id]=legacyGeneratedDraft(id,state.drafts[d][id])?clone(state.drafts[d][id]):null;
+  }
+  const arr=state.drafts[d][id],baseline=baselines[id];
+  if(baseline&&sameDraft(arr,baseline)){
+   const latest=makeDraftSets(id);
+   // Preserve the draft's rep targets; only weights need cross-day synchronization.
+   arr.forEach((s,i)=>{if(latest[i])s.weight=latest[i].weight;});
+   baselines[id]=clone(arr);
+  }
+  const ex=getEx(id);while(arr.length<ex.sets)arr.push({weight:arr.at(-1)?.weight??ex.weight??null,reps:ex.reps??ex.min,done:false});if(arr.length>ex.sets)arr.length=ex.sets;
+ }
+}
 function datestr(x){return new Date(x).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
 function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display='none';},3500);}
 const DAY_TITLES={upper:'Upper body',legs:'Back & legs',full:'Full body'};
@@ -1241,11 +1267,6 @@ function applyPlannedIncreases(entries){
   delete state.nextUp[id];
   if(target<=lastWeight)continue;
   state.nextLoads[id]=target;
-  // Existing untouched drafts for other days must inherit the target as well.
-  for(const [d,items] of Object.entries(state.drafts)){
-   if(d===day)continue;
-   const arr=items?.[id];if(arr&&arr.every(s=>!s.done))arr.forEach(s=>s.weight=target);
-  }
  }
 }
 function listOpenExercise(){
@@ -1337,7 +1358,7 @@ function saveSession(){let {done,total}=countDone();if(!done){if(!confirm(`No se
  const date=new Date().toISOString(),completedDay=day,label=DAYS[completedDay].label,nextDay=nextWorkoutDay(completedDay),beforeSave=clone(state);
  state.history.push({id:`s${Date.now()}-${Math.random().toString(36).slice(2,7)}`,day,date,entries});
  applyPlannedIncreases(entries);
- delete state.drafts[completedDay];delete state.listOpen[completedDay];state.listDay=nextDay;ensureDraft(completedDay);if(state.guided)state.guided={...defaultGuided(),active:false,day:nextDay};persist();
+ delete state.drafts[completedDay];if(state.draftBaselines)delete state.draftBaselines[completedDay];delete state.listOpen[completedDay];state.listDay=nextDay;ensureDraft(completedDay);if(state.guided)state.guided={...defaultGuided(),active:false,day:nextDay};persist();
  if(!storageOK){state=beforeSave;vault.people[profileId].data=state;render();toast('Could not save. Your workout is still open. Retry or export a backup.');return;}
  day=nextDay;page='workout';render();toast(`${label} saved! Next: ${DAYS[day].label}.`);window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1350,7 +1371,7 @@ function updateEdit(ev){ev.preventDefault();const id=document.getElementById('ed
  state.overrides[id]={name:f('editName').trim(),sets,min,max,reps:Math.max(min,Math.min(max,Number(ex.reps))),weight:f('editInitial')===''?null:Number(f('editInitial')),step:Number(f('editStep')),weightMode:f('editMode'),unit:f('editUnit'),note:f('editNote').trim()};
  const updated=getEx(id);
  // Changing only the adjustment mode or increment must not discard the current workout.
- if(['sets','min','max','reps','weight','unit'].some(key=>updated[key]!==ex[key]))for(const d of Object.keys(state.drafts)){if(state.drafts[d][id])delete state.drafts[d][id];}
+ if(['sets','min','max','reps','weight','unit'].some(key=>updated[key]!==ex[key]))for(const d of Object.keys(state.drafts)){if(state.drafts[d][id])delete state.drafts[d][id];if(state.draftBaselines?.[d])delete state.draftBaselines[d][id];}
  persist();document.getElementById('editor').close();renderWorkout();toast('Exercise updated.');}
 function addExercise(ev){ev.preventDefault();const f=x=>document.getElementById(x).value,id=`custom-${Date.now()}`;state.custom.push({id,name:f('addName').trim(),muscle:f('addMuscle'),days:[day],sets:Number(f('addSets')),min:Number(f('addReps')),max:Number(f('addReps')),reps:Number(f('addReps')),weight:f('addWeight')===''?null:Number(f('addWeight')),unit:f('addUnit'),step:2.5,note:''});persist();document.getElementById('addDialog').close();renderWorkout();toast('Exercise added.');}
 function exportBackup(){const data={app:'JudahsGym',profile:vault.people[profileId].name,exportedAt:new Date().toISOString(),data:state};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`chaver-bimun-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Backup downloaded. Keep it in Files or iCloud.');}
@@ -1588,7 +1609,7 @@ function renderProgress(){const all=[...BASE,...state.custom];if(!getEx(selected
  let out=`<div class="sectionHead"><div><h2>Progress & history</h2></div><button class="btn" type="button" id="exportProgress">Export backup</button></div><div class="split"><section class="panel"><h3>Exercise progress</h3><label class="fieldlabel" for="exSelector">Choose exercise</label><select id="exSelector" class="field">${options}</select><p>${esc(ex.name)} · current target ${ex.sets} × ${ex.min}–${ex.max}${ex.unit==='bodyweight'?'':' · '+ex.unit}</p>${sessions.length?`<div style="font-size:25px;font-weight:800;margin:14px 0 8px">${ex.unit==='bodyweight'?fmt(sessions.at(-1).reps[0])+' reps':fmt(sessions.at(-1).weight)+' '+ex.unit}</div>`:''}${ex.unit==='bodyweight'?'<p>Bodyweight exercise: see the reps history below.</p>':svgChart(sessions,ex.unit)}<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="color:#708298;text-align:left"><th style="padding:8px 4px">Date</th><th>Top weight</th><th>Reps by set</th></tr></thead><tbody>${sessions.slice(-8).reverse().map(s=>`<tr style="border-top:1px solid #edf0f4"><td style="padding:10px 4px;white-space:nowrap">${datestr(s.date)}</td><td>${ex.unit==='bodyweight'?'BW':fmt(s.weight)+' '+esc(ex.unit)}</td><td>${s.reps.map(fmt).join(' / ')}</td></tr>`).join('')||'<tr><td colspan="3" style="padding:12px 4px;color:#8896a5">No sessions for this exercise.</td></tr>'}</tbody></table></div></section><section class="panel"><h3>Workout history</h3>${state.history.length?state.history.slice().reverse().slice(0,25).map(s=>{const n=s.entries.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),exs=s.entries.filter(e=>e.sets.some(y=>y.done)).length;return `<div class="historyItem"><div><div class="historyTitle">${esc(DAYS[s.day]?.label??s.day)}</div><div class="historySub">${datestr(s.date)} · ${exs} exercises · ${n} sets</div></div><button class="btn ghost tiny danger" data-delete="${esc(s.id)}" type="button">Delete</button></div>`;}).join(''):'<div class="empty">No workouts saved yet.</div>'}</section></div><div class="utility"><button type="button" class="btn" id="importProgress">Import backup</button><button type="button" class="btn" id="backToWorkout">← Back to workout</button></div>`;
  document.getElementById('progressContent').innerHTML=out;}
 function render(){renderWorkout();setPage(page);}
-function resetDraft(){if(!confirm(`Reset the ${DAYS[day].label} draft? Saved workout history will not be affected.`))return;delete state.drafts[day];persist();renderWorkout();toast('Draft reset from your latest saved weights.');}
+function resetDraft(){if(!confirm(`Reset the ${DAYS[day].label} draft? Saved workout history will not be affected.`))return;delete state.drafts[day];if(state.draftBaselines)delete state.draftBaselines[day];persist();renderWorkout();toast('Draft reset from your latest saved weights.');}
 function guideFieldsSaveIfActive(){if(state.guided?.active&&page==='workout')guideFieldsSave();}
 function handleClick(ev){const b=ev.target.closest('button');if(!b)return;
  if(b.id==='openExerciseOrder'){openExerciseOrder();return;}
