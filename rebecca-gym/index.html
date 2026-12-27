@@ -460,6 +460,8 @@ body.guided-active .guided-page{padding-bottom:0}
 #startGuided{min-height:44px}
 @media(max-width:390px){.list-exercise-body{padding:9px 10px}.list-exercise-body .adjust .mini{min-width:36px}.list-exercise-body .adjust-label{font-size:10px}.list-exercise-body .set-head,.list-exercise-body .set-row{gap:5px}}
  .daynav:empty{display:none}.day-overview{margin-bottom:12px}.sectionHead .btn{white-space:normal;flex-shrink:1} @media(max-width:600px){.day-overview+ .sectionHead{flex-wrap:wrap;justify-content:space-between}.day-overview+ .sectionHead button{flex:1;min-height:44px;}}
+.starter-advice{margin:0 0 14px}.starter-advice p{font-size:13px;line-height:1.5;color:#52687d;margin:8px 0}.daynav{margin-bottom:12px}.daybtn{padding:12px 10px}.day-overview{margin-top:10px} .podcast-exercise-details[open] .exercise-visual{display:grid}
+.session-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 3px}.session-timeline>div{background:#eaf3f3;padding:10px 7px;border-radius:10px;min-width:0}.session-timeline b,.session-timeline small{display:block}.session-timeline b{font-size:13px;color:#214d53}.session-timeline small{font-size:11px;color:#56717c;margin-top:4px;overflow-wrap:anywhere}.session-target{font-size:12px;color:#69798b;margin:7px 0 14px}.cardio-panel{padding:22px}.cardio-panel h2{font-size:23px;margin:8px 0}.session-step{font-size:12px;color:#56717c;font-weight:800;letter-spacing:.5px}.cardio-clock{font-size:clamp(48px,12vw,72px);font-weight:800;text-align:center;color:#19384c;margin:28px 0 14px;font-variant-numeric:tabular-nums}.cardio-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0}.cardio-actions button{min-height:44px}@media(max-width:380px){.session-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -467,7 +469,7 @@ body.guided-active .guided-page{padding-bottom:0}
 <header class="top"><div class="brandline"><img class="mark" src="../apple-touch-icon.png" width="44" height="44" alt=""><div><h1>Rebecca’s Gym</h1><button type="button" class="profile-shortcut hide" id="profileShortcut" aria-label="Change active profile"></button></div></div><button id="openGymSettings" type="button" class="settings-trigger" aria-label="Settings" title="Settings"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2-.7 3-2 .9-2.7-1.5-2 3.4 2.4 2-.2 2.2-2.4 2 2 3.4 2.8-1.1 2 .9.7 3.3h4l.7-3.3 2-.9 2.8 1.1 2-3.4-2.4-2-.2-2.2 2.4-2-2-3.4-2.7 1.5-2-.9L14 2z"/><circle cx="12" cy="11.5" r="3.4"/></svg></button></header>
 <div class="navrow"><nav class="primary" aria-label="App pages"><button id="navWorkout" class="active" type="button" aria-pressed="true">Workout</button><button id="navProgress" type="button" aria-pressed="false">Progress</button></nav></div>
 <section class="migration-tip hide" id="migrationTip" aria-label="Transfer your previous workout history"><strong>Moving from the old app?</strong><div class="migration-tip-actions"><button type="button" class="btn accent" id="migrationImport">Import backup</button><button type="button" class="btn ghost" id="migrationDismiss">Start fresh</button></div><details class="migration-help"><summary>How to import</summary><p>In the old app: Progress &amp; history → Export backup. Import that JSON file here to restore weights, settings and workouts.</p></details></section>
-<div id="workoutPage"><div id="daynav" class="daynav" aria-label="Workout days"></div><div id="workoutContent"><section class="previewInfo"><strong>Full-body workout · 3 times/week</strong><p>Three sets each · 75 seconds rest. Choose either the two seated hip exercises or Total Hip. Open in a browser for tracking.</p></section><div class="fallbackList"><details class="fallbackDay" open><summary>Full-body plan</summary><ul><li><span><strong>Barbell squat · סקוואט — מוט</strong><small>3 × 12</small></span><em>Set at gym</em></li><li><span><strong>Hip abduction · הרחקת ירך</strong><small>Machine 8 · 3 × 12</small></span><em>18 kg</em></li><li><span><strong>Hip adduction · קירוב ירך</strong><small>Machine 8 · 3 × 12</small></span><em>18 kg</em></li><li><span><strong>Total hip · טוטאל היפ</strong><small>Machine 9 · 3 × 12 · alternative</small></span><em>Set at gym</em></li><li><span><strong>Lat pulldown · משיכת גב — פולי עליון</strong><small>Machine 15 · 3 × 12</small></span><em>11 kg</em></li><li><span><strong>Seated row · חתירה בישיבה</strong><small>Machine 15 · 3 × 8–12</small></span><em>Set at gym</em></li><li><span><strong>Machine chest press · לחיצת חזה</strong><small>Machine 12 · 3 × 12</small></span><em>11 kg</em></li><li><span><strong>Machine shoulder press · לחיצת כתפיים</strong><small>Machine 13 · 3 × 12</small></span><em>11 kg</em></li><li><span><strong>Cable triceps pushdown · פשיטת מרפקים</strong><small>Machine 17 · 3 × 12</small></span><em>9 kg</em></li><li><span><strong>Low cable curl · כפיפת מרפקים</strong><small>Machine 17 · 3 × 12</small></span><em>9 kg</em></li><li><span><strong>Hip thrust · הרמת ישבן</strong><small>Machine 3 · 3 × 10–12</small></span><em>Set at gym</em></li><li><span><strong>Bench crunch · כפיפות בטן — ספסל</strong><small>Machine 16 · 3 × 12</small></span><em>3 kg</em></li><li><span><strong>Reverse crunch / candle raise · הרמת ישבן בעמידת נר</strong><small>3 × 7–12</small></span><em>Bodyweight</em></li></ul></details></div></div></div>
+<div id="workoutPage"><div id="daynav" class="daynav" aria-label="Workout days"></div><div id="workoutContent"><section class="previewInfo"><strong>Beginner full-body plan · 3 days per week</strong><p>Two sets of 8–12 controlled reps per exercise. Use a rest day between visits. Open in a browser for guided tracking.</p></section><div class="fallbackList"><details class="fallbackDay" open><summary>A · Full body</summary><ul><li><span><strong>Squat (bodyweight to start)</strong><small>2 × 8–12</small></span><em>0 kg</em></li><li><span><strong>Machine chest press</strong><small>Machine 12 · 2 × 8–12</small></span><em>11 kg</em></li><li><span><strong>Lat pulldown</strong><small>Machine 15 · 2 × 8–12</small></span><em>11 kg</em></li><li><span><strong>Seated hip abduction</strong><small>Machine 8 · 2 × 8–12</small></span><em>18 kg</em></li><li><span><strong>Seated hip adduction</strong><small>Machine 8 · 2 × 8–12</small></span><em>18 kg</em></li><li><span><strong>Total hip machine</strong><small>Machine 9 · 2 × 8–12 · alternative</small></span><em>Lightest setting</em></li><li><span><strong>Bench crunch</strong><small>Machine 16 · 2 × 8–12</small></span><em>0 kg</em></li></ul></details><details class="fallbackDay" ><summary>B · Full body</summary><ul><li><span><strong>Machine hip thrust</strong><small>Machine 3 · 2 × 8–12</small></span><em>0 kg</em></li><li><span><strong>Seated cable row</strong><small>Machine 15 · 2 × 8–12</small></span><em>11 kg</em></li><li><span><strong>Machine chest press</strong><small>Machine 12 · 2 × 8–12</small></span><em>11 kg</em></li><li><span><strong>Machine shoulder press</strong><small>Machine 13 · 2 × 8–12</small></span><em>11 kg</em></li><li><span><strong>Low cable biceps curl</strong><small>Machine 17 · 2 × 8–12</small></span><em>9 kg</em></li><li><span><strong>Reverse crunch (beginner version)</strong><small>2 × 8–12</small></span><em>Bodyweight</em></li></ul></details><details class="fallbackDay" ><summary>C · Full body</summary><ul><li><span><strong>Squat (bodyweight to start)</strong><small>2 × 8–12</small></span><em>0 kg</em></li><li><span><strong>Machine hip thrust</strong><small>Machine 3 · 2 × 8–12</small></span><em>0 kg</em></li><li><span><strong>Lat pulldown</strong><small>Machine 15 · 2 × 8–12</small></span><em>11 kg</em></li><li><span><strong>Machine shoulder press</strong><small>Machine 13 · 2 × 8–12</small></span><em>11 kg</em></li><li><span><strong>Rope triceps pushdown</strong><small>Machine 17 · 2 × 8–12</small></span><em>9 kg</em></li><li><span><strong>Bench crunch</strong><small>Machine 16 · 2 × 8–12</small></span><em>0 kg</em></li></ul></details></div></div></div>
 <div id="guidedPage" class="guided-page hide"><div id="guidedContent"></div></div>
 <div id="progressPage" class="hide"><div id="progressContent"></div></div>
 
@@ -494,454 +496,380 @@ body.guided-active .guided-page{padding-bottom:0}
 'use strict';
 // Single-file offline app. Initial HTML has a static fallback for JS-blocked previews.
 const KEY = 'chaver-full-body-tracker-v1';
-const DAYS = {full:{label:'Full-body workout',short:'Full',description:'Repeat three times per week',order:["squat","hipAbduction","hipAdduction","totalHip","lat","seatedRow","chestPress","shoulder","triExt","cableCurl","hipThrust","benchCrunch","candleRaise"]}};
+const DAYS = {"a":{"label":"A · Full body","short":"A","description":"Squat · push · pull · hips · core","order":["squat","chestPress","lat","hipAbduction","hipAdduction","totalHip","benchCrunch"]},"b":{"label":"B · Full body","short":"B","description":"Hips · row · press · arms · core","order":["hipThrust","seatedRow","chestPress","shoulder","cableCurl","candleRaise"]},"c":{"label":"C · Full body","short":"C","description":"Squat · hips · pull · shoulders · arms · core","order":["squat","hipThrust","lat","shoulder","triExt","benchCrunch"]},"full":{"label":"Previous full-body plan","short":"Previous","description":"Finish your earlier draft","order":["squat","hipAbduction","hipAdduction","totalHip","lat","seatedRow","chestPress","shoulder","triExt","cableCurl","hipThrust","benchCrunch","candleRaise"]}};
 // Pin positions printed on the gym's weight stack (not rounded conversions).
 const MACHINE_STACK = {kg:[11,18,25,32,38,45,52,59,66,72,79,86,93,100,107,113,120,127,134],lb:[25,40,55,70,85,100,115,130,145,160,175,190,205,220,235,250,265,280,295]};
 const STACK_EXERCISES = new Set(['fly','row','lat','shoulder','triExt','legCurl','legExt','legPress','splitSquat']);
 const BASE = [
   {
     "id": "squat",
-    "name": "Barbell squat · סקוואט — מוט",
+    "name": "Squat (bodyweight to start)",
     "muscle": "Legs",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
-    "weight": null,
+    "reps": 8,
+    "weight": 0,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": null,
-    "note": "רגליים קצת יותר מרוחב אגן, קצות האצבעות פונות החוצה, וישבן אחורה בירידה ולעלות מהכוח של הקרסול"
+    "note": "Start with bodyweight (0 kg external load). Use a bench as a depth cue. Add a light goblet weight only once the movement feels stable; ask the trainer before using a barbell."
   },
   {
     "id": "hipAbduction",
-    "name": "Hip abduction · הרחקת ירך",
+    "name": "Seated hip abduction",
     "muscle": "Legs",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": 18,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 8,
-    "note": "ידית צהובה על 1, רגליים סגורות, כריות בחוץ"
+    "note": "Trainer setup: yellow handle at 1, legs together, pads outside knees. Try the lowest setting first; use 18 kg only if 8 controlled reps feel comfortable."
   },
   {
     "id": "hipAdduction",
-    "name": "Hip adduction · קירוב ירך",
+    "name": "Seated hip adduction",
     "muscle": "Legs",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": 18,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 8,
-    "note": "ידית צהובה על 4, רגליים פתוחות, כריות בפנים"
+    "note": "Trainer setup: yellow handle at 4, legs open, pads inside knees. Try the lowest setting first; 18 kg is the trainer's listed trial weight."
   },
   {
     "id": "totalHip",
-    "name": "Total hip · טוטאל היפ",
+    "name": "Total hip machine",
     "muscle": "Legs",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": null,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 9,
-    "note": "במקום מכונת קירוב והרחקה בישיבה"
+    "note": "Alternative to the seated hip pair. Diagram shows standing abduction as an example; have the trainer set the pad, direction, and reps per side. Start at the lightest setting."
   },
   {
     "id": "lat",
-    "name": "Lat pulldown · משיכת גב — פולי עליון",
+    "name": "Lat pulldown",
     "muscle": "Back",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": 11,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 15,
-    "note": "אחיזה ברוחב הכתפיים, גב ישר, למשוך את המוט עד לחזה צמוד. להוסיף פלטה 2.5 לפי הנחיית המאמן."
+    "note": "Start at the lightest setting, up to the trainer's 11 kg if comfortable. Do not add the extra 2.5 kg plate until ready to progress."
   },
   {
     "id": "seatedRow",
-    "name": "Seated row · חתירה בישיבה",
+    "name": "Seated cable row",
     "muscle": "Back",
-    "sets": 3,
+    "sets": 2,
     "min": 8,
     "max": 12,
-    "reps": 12,
-    "weight": null,
+    "reps": 8,
+    "weight": 11,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 15,
-    "note": "רגליים על הרגליות, אחיזה ברוחב הכתפיים, מרפקים אחורה צמודים לגוף, מוט דבליו"
+    "note": "11 kg is a trial estimate based on the other exercise on machine 15; choose the lightest available setting first."
   },
   {
     "id": "chestPress",
-    "name": "Machine chest press · לחיצת חזה",
+    "name": "Machine chest press",
     "muscle": "Chest",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": 11,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 12,
-    "note": "ידית בגובה של החזה, מרפקים לכיוון הקיר"
+    "note": "Try the lightest setting first; 11 kg is the trainer's suggested trial load. Keep shoulders relaxed and back supported."
   },
   {
     "id": "shoulder",
-    "name": "Machine shoulder press · לחיצת כתפיים",
+    "name": "Machine shoulder press",
     "muscle": "Shoulders",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": 11,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 13,
-    "note": "מרפקים לכיוון הרצפה"
+    "note": "Try the lightest setting first; 11 kg is the trainer's listed load. Lower the weight if you arch your back or struggle to control it."
   },
   {
     "id": "triExt",
-    "name": "Cable triceps pushdown · פשיטת מרפקים",
+    "name": "Rope triceps pushdown",
     "muscle": "Triceps",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": 9,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 17,
-    "note": "ידית חבל, מרפקים צמודים למותן, ליישר את היד ולקפל חזרה"
+    "note": "Try the lightest setting first; 9 kg is the trainer's listed load. Keep elbows still."
   },
   {
     "id": "cableCurl",
-    "name": "Low cable curl · כפיפת מרפקים",
+    "name": "Low cable biceps curl",
     "muscle": "Biceps",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": 9,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 17,
-    "note": "פולי תחתון"
+    "note": "Try the lightest setting first; 9 kg is the trainer's listed load. Do not lean back to lift."
   },
   {
     "id": "hipThrust",
-    "name": "Hip thrust · הרמת ישבן",
+    "name": "Machine hip thrust",
     "muscle": "Legs",
-    "sets": 3,
-    "min": 10,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
-    "weight": null,
+    "reps": 8,
+    "weight": 0,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 3,
-    "note": "רגליים על המשטח כמו בסקוואט, לרדת ישבן וגב ביחד, ולעלות כיווץ בעלייה"
+    "note": "Start with the unloaded machine (0 kg added), if it is comfortable. Ask the trainer to adjust the pad and entry mechanism; use a floor glute bridge if unloaded resistance is too heavy."
   },
   {
     "id": "benchCrunch",
-    "name": "Bench crunch · כפיפות בטן — ספסל",
+    "name": "Bench crunch",
     "muscle": "Core",
-    "sets": 3,
-    "min": 12,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
-    "weight": 3,
+    "reps": 8,
+    "weight": 0,
     "unit": "kg",
     "step": 1,
     "weightMode": "fixed",
     "machine": 16,
-    "note": ""
+    "note": "Begin without added weight (0 kg); the trainer lists 3 kg as a later option if bodyweight is easy and form is controlled."
   },
   {
     "id": "candleRaise",
-    "name": "Reverse crunch / candle raise · הרמת ישבן בעמידת נר",
+    "name": "Reverse crunch (beginner version)",
     "muscle": "Core",
-    "sets": 3,
-    "min": 7,
+    "sets": 2,
+    "min": 8,
     "max": 12,
-    "reps": 12,
+    "reps": 8,
     "weight": null,
     "unit": "bodyweight",
     "step": 1,
     "weightMode": "fixed",
     "machine": null,
-    "note": ""
+    "note": "This is the beginner alternative to the candle/hip raise. No full shoulder stand, momentum or neck pressure."
   }
 ];
 
 // Exercise visual guides are illustrative line art, not a substitute for machine setup instructions.
 const ART = {
-  "bench": {
-    "where": "Chest · triceps",
+  "squat": {
+    "name": "Squat (bodyweight to start)",
+    "where": "Quads · glutes · core",
     "parts": [
-      "chest",
-      "triceps"
+      "quads",
+      "glutes",
+      "abs"
     ],
-    "cue": "Lower bar to mid-chest; press up over shoulders. Feet planted.",
     "labels": [
-      "Bar at chest",
-      "Press up"
+      "Stand tall",
+      "Sit down and back"
     ],
-    "name": "Barbell bench press"
+    "cue": "Feet slightly wider than hip-width, toes turned slightly out. Lower with control, knees tracking over toes; drive through the whole foot to stand."
   },
-  "incline": {
-    "where": "Upper chest · triceps",
+  "hipAbduction": {
+    "name": "Seated hip abduction",
+    "where": "Outer hips · glutes",
     "parts": [
-      "upperchest",
-      "shoulders",
-      "triceps"
+      "abductors",
+      "glutes"
     ],
-    "cue": "On an incline, press both hands upward; lower with control.",
     "labels": [
-      "Hands at chest",
-      "Press up"
+      "Knees together",
+      "Open knees"
     ],
-    "name": "Incline press",
-    "uncertain": "Incline dumbbell press shown; confirm your gym machine."
+    "cue": "Sit tall with back supported. Press the knees apart slowly, then return without letting the stack slam."
   },
-  "fly": {
-    "where": "Chest",
+  "hipAdduction": {
+    "name": "Seated hip adduction",
+    "where": "Inner thighs · adductors",
     "parts": [
-      "chest"
+      "adductors"
     ],
-    "cue": "Keep a soft elbow bend; bring handles together without shrugging.",
     "labels": [
-      "Arms open",
-      "Handles together"
+      "Knees apart",
+      "Bring knees together"
     ],
-    "name": "Seated chest fly machine"
+    "cue": "Start with a comfortable open position; squeeze knees together without bouncing or forcing the stretch."
   },
-  "row": {
-    "where": "Mid-back · biceps",
+  "totalHip": {
+    "name": "Total hip machine",
+    "where": "Hip abductors / adductors",
     "parts": [
-      "back",
-      "biceps"
+      "abductors",
+      "adductors",
+      "glutes"
     ],
-    "cue": "Keep chest supported; pull handles toward ribs, elbows back.",
     "labels": [
-      "Reach forward",
-      "Pull to ribs"
+      "Stand supported",
+      "Controlled side lift"
     ],
-    "name": "Vertical row machine"
+    "cue": "Keep your torso upright and pelvis stable, move the working leg through a comfortable range."
   },
   "lat": {
+    "name": "Lat pulldown",
     "where": "Lats · biceps",
     "parts": [
       "lats",
+      "back",
       "biceps"
     ],
-    "cue": "Neutral grip; pull toward upper chest, not behind the neck.",
     "labels": [
-      "Arms overhead",
-      "Pull to chest"
+      "Arms up",
+      "Bar to upper chest"
     ],
-    "name": "Neutral-grip lat pulldown"
+    "cue": "Hold the bar about shoulder-width. Sit tall, pull elbows down and bring the bar toward your upper chest; return slowly."
   },
-  "lateral": {
-    "where": "Side shoulders",
+  "seatedRow": {
+    "name": "Seated cable row",
+    "where": "Mid-back · lats · biceps",
     "parts": [
+      "back",
+      "lats",
+      "biceps"
+    ],
+    "labels": [
+      "Arms forward",
+      "Pull toward ribs"
+    ],
+    "cue": "Feet on footrests, torso steady. Pull the W-handle toward lower ribs with elbows close to the body. Return under control."
+  },
+  "chestPress": {
+    "name": "Machine chest press",
+    "where": "Chest · triceps",
+    "parts": [
+      "chest",
+      "triceps",
       "shoulders"
     ],
-    "cue": "Soft elbows; raise arms to shoulder height without shrugging.",
     "labels": [
-      "Arms down",
-      "Raise sideways"
+      "Handles at chest",
+      "Press forward"
     ],
-    "name": "Dumbbell lateral raise"
+    "cue": "Set the seat so handles line up with mid-chest. Press forward without locking elbows, then return slowly."
   },
   "shoulder": {
+    "name": "Machine shoulder press",
     "where": "Shoulders · triceps",
     "parts": [
       "shoulders",
       "triceps"
     ],
-    "cue": "Press upward with wrists above elbows; keep your torso steady.",
     "labels": [
-      "Handles at shoulders",
-      "Press overhead"
+      "Elbows bent",
+      "Press upward"
     ],
-    "name": "Seated shoulder press",
-    "uncertain": "Generic seated machine; match your handles."
-  },
-  "front": {
-    "where": "Front shoulders",
-    "parts": [
-      "shoulders"
-    ],
-    "cue": "Raise weights in front to shoulder height; avoid leaning back.",
-    "labels": [
-      "Weights down",
-      "Raise forward"
-    ],
-    "name": "Dumbbell front raise"
+    "cue": "Adjust seat so handles begin near shoulder height. Keep elbows pointing down, wrists above elbows, and ribs steady. Press up comfortably."
   },
   "triExt": {
+    "name": "Rope triceps pushdown",
     "where": "Triceps",
     "parts": [
       "triceps"
     ],
-    "cue": "Pin elbows near ribs; straighten elbows to press down.",
     "labels": [
       "Elbows bent",
-      "Press down"
+      "Extend arms down"
     ],
-    "name": "Cable triceps pushdown"
+    "cue": "Grip the rope, keep elbows close to your waist, extend arms downward, and return slowly without swinging."
   },
-  "french": {
-    "where": "Triceps",
-    "parts": [
-      "triceps"
-    ],
-    "cue": "Upper arms stay steady; bend and straighten elbows above head.",
-    "labels": [
-      "Elbows bent",
-      "Extend elbows"
-    ],
-    "name": "Lying French press"
-  },
-  "curls": {
-    "where": "Biceps",
-    "parts": [
-      "biceps"
-    ],
-    "cue": "Palms up as you curl; keep elbows near your sides.",
-    "labels": [
-      "Arms down",
-      "Curl up"
-    ],
-    "name": "Dumbbell biceps curl"
-  },
-  "hammer": {
+  "cableCurl": {
+    "name": "Low cable biceps curl",
     "where": "Biceps · forearms",
     "parts": [
       "biceps",
       "forearms"
     ],
-    "cue": "Keep palms facing each other and upper arms still.",
     "labels": [
-      "Neutral grip",
-      "Curl up"
+      "Arms down",
+      "Curl toward shoulders"
     ],
-    "name": "Hammer curl"
+    "cue": "Stand facing the low pulley, with elbows close to your body. Curl smoothly while keeping shoulders and torso still."
   },
-  "splitSquat": {
-    "where": "Quads · glutes",
+  "hipThrust": {
+    "name": "Machine hip thrust",
+    "where": "Glutes · hamstrings",
     "parts": [
-      "quads",
-      "glutes"
-    ],
-    "cue": "Bend through the working hip and knee; drive through the foot.",
-    "labels": [
-      "Tall stance",
-      "Lower body"
-    ],
-    "name": "Standing single-leg squat",
-    "uncertain": "Supported split-stance illustration; exact single-leg machine unconfirmed."
-  },
-  "legCurl": {
-    "where": "Hamstrings",
-    "parts": [
+      "glutes",
       "hamstrings"
     ],
-    "cue": "Keep hips on pad; curl lower legs against the ankle roller.",
     "labels": [
-      "Legs extended",
-      "Curl at knees"
+      "Lower hips",
+      "Drive hips up"
     ],
-    "name": "Lying bench leg curl",
-    "uncertain": "Prone bench variant shown; confirm your machine."
+    "cue": "Feet flat on platform about hip-width. Lower hips and torso together, drive through feet and squeeze glutes at the top; avoid arching your lower back."
   },
-  "legExt": {
-    "where": "Quads",
-    "parts": [
-      "quads"
-    ],
-    "cue": "Align knee with pivot; straighten knees without kicking.",
-    "labels": [
-      "Knees bent",
-      "Extend legs"
-    ],
-    "name": "Seated leg extension"
-  },
-  "legPress": {
-    "where": "Quads · glutes",
-    "parts": [
-      "quads",
-      "glutes"
-    ],
-    "cue": "Keep back and hips on seat; press without locking knees.",
-    "labels": [
-      "Knees bent",
-      "Press platform"
-    ],
-    "name": "Horizontal leg press"
-  },
-  "backExt": {
-    "where": "Spinal erectors · glutes",
-    "parts": [
-      "lowerback",
-      "glutes"
-    ],
-    "cue": "Hinge at hips; stop with torso and legs aligned. No hyperextension.",
-    "labels": [
-      "Hinge forward",
-      "Return to neutral"
-    ],
-    "name": "45-degree back extension",
-    "uncertain": "Angled bench illustration; use your actual pad and foot placement."
-  },
-  "situps": {
-    "where": "Abs",
+  "benchCrunch": {
+    "name": "Bench crunch",
+    "where": "Abdominals",
     "parts": [
       "abs"
     ],
-    "cue": "Curl shoulder blades off the floor; avoid pulling on your neck.",
     "labels": [
       "Shoulders down",
-      "Partial curl"
+      "Curl shoulders up"
     ],
-    "name": "Partial sit-up / crunch"
+    "cue": "Set the bench and foot support so you are stable. Exhale and curl shoulders toward ribs; lower slowly without pulling on your neck."
   },
-  "kneeRaise": {
-    "where": "Abs · hip flexors",
+  "candleRaise": {
+    "name": "Reverse crunch (beginner version)",
+    "where": "Abdominals",
     "parts": [
       "abs",
       "hipflexors"
     ],
-    "cue": "Raise bent knees with control; avoid swinging.",
     "labels": [
-      "Legs down",
-      "Knees raised"
+      "Knees bent",
+      "Gently curl pelvis"
     ],
-    "name": "Supported knee raise",
-    "uncertain": "Captain’s-chair version shown; confirm your support."
+    "cue": "Lie on your back with knees bent. Draw knees toward your chest and gently lift the pelvis; lower slowly. Keep your neck and shoulders relaxed."
   }
 };
 function exerciseScene(id,phase){
@@ -973,6 +901,51 @@ function exerciseScene(id,phase){
  const seatedLegs=[[[73,89],[73,116]],[[107,89],[107,116]]];
  const bench=(a,b)=>pad(a,b,8)+frame([[a[0]+9,a[1]+4],[a[0]+9,118],[a[0]-2,118]])+frame([[b[0]-8,b[1]+4],[b[0]-8,118],[b[0]+4,118]]);
  switch(id){
+
+ case 'squat':{
+  const p=phase?{h:[70,36],s:[75,54],hip:[53,85],arms:[[[94,65],[114,63]]],legs:[[[99,89],[99,117],12,0],[[87,90],[92,117],10,0]]}:{h:[77,17],s:[77,35],hip:[77,77],arms:[[[91,50],[105,63]]],legs:[[[82,98],[84,117],12,0],[[73,98],[73,117],10,0]]};
+  body=side(p);motion=phase?arrow('M40 43 L40 78',40,78,90):'';break;}
+ case 'hipAbduction':case 'hipAdduction':{
+  const open=id==='hipAbduction'?phase:!phase, legs=open?[[[49,87],[43,115]],[[131,87],[137,115]]]:[[[79,88],[79,116]],[[101,88],[101,116]]];
+  m=pad([90,35],[90,77],32)+pad([65,79],[115,79],10)+frame([[90,84],[90,118],[37,118]])+frame([[90,118],[143,118]]);
+  body=front({y:25,shoulder:43,hip:75,arms:[[[68,60],[67,78]],[[112,60],[113,78]]],legs});
+  fg=legs.map((z,i)=>{const x=z[0][0]+(id==='hipAbduction'?(i?8:-8):(i?-8:8));return rect(x-4,80,8,15,accent,3)}).join('');
+  motion=phase?(id==='hipAbduction'?arrow('M69 100 L38 100',38,100,180)+arrow('M111 100 L142 100',142,100,0):arrow('M39 100 L72 100',72,100,0)+arrow('M141 100 L108 100',108,100,180)):'';
+  break;}
+ case 'totalHip':{
+  const legs=phase?[[[80,98],[78,117]],[[121,89],[150,99]]]:standingLegs;
+  m=frame([[25,118],[25,31],[65,31],[65,56]])+rod([53,55],[73,55],accent,5)+stack(28,63,13,48)+platform([65,122],[109,122]);
+  body=front({y:23,shoulder:42,hip:80,arms:[[[63,55],[59,55]],[[111,63],[110,80]]],legs});fg=roller(phase?124:105,phase?87:93);motion=phase?arrow('M114 115 Q136 112 148 103',148,103,-30):'';break;}
+ case 'seatedRow':{
+  const h=phase?[78,60]:[128,61], e=phase?[49,65]:[98,61];
+  m=frame([[26,118],[26,91],[77,91],[77,118],[155,118],[155,30]])+pad([41,89],[75,89],9)+platform([131,95],[148,77])+stack(148,35,13,46)+cable([148,61],h);
+  body=side({h:[60,25],s:[64,45],hip:[64,82],arms:[[e,h]],legs:[[[97,94],[134,96],8,-3],[[101,88],[130,90],8,-3]]});
+  fg=rod([h[0],h[1]-6],[h[0],h[1]+6],accent,5);motion=phase?arrow('M124 49 L81 49',81,49,180):'';break;}
+ case 'chestPress':{
+  const e=phase?[94,56]:[67,65],h=phase?[124,55]:[85,53];
+  m=pad([45,34],[45,80],12)+pad([44,85],[84,85],9)+frame([[44,89],[44,118],[149,118],[149,25]])+pivot(138,28)+rod([138,28],h,metal,4)+stack(147,63,14,45);
+  body=side({h:[62,23],s:[63,43],hip:[65,80],arms:[[e,h]],legs:[[[100,86],[100,115],12,0],[[91,87],[92,115],11,0]]});
+  fg=rod([h[0],h[1]-6],[h[0],h[1]+6],accent,5);motion=phase?arrow('M87 38 L128 38',128,38,0):'';break;}
+ case 'cableCurl':{
+  const e=[77,66],h=phase?[92,48]:[80,87];
+  m=frame([[150,119],[150,19],[139,19]])+stack(145,58,15,47)+cable([145,112],h);
+  body=side({h:[67,21],s:[71,40],hip:[70,81],arms:[[e,h],[[72,67],[h[0]-4,h[1]+2]]],legs:[[[75,99],[78,117],11,0],[[64,99],[62,117],9,0]]});
+  fg=rod([h[0]-7,h[1]],[h[0]+7,h[1]],accent,5);motion=phase?arrow('M106 85 Q119 61 101 48',101,48,-120):'';break;}
+ case 'hipThrust':{
+  const hip=phase?[93,67]:[81,99],sh=[55,65],headP=[40,54];
+  m=pad([25,72],[58,72],12)+frame([[32,78],[32,118],[56,118]])+platform([122,120],[159,120])+frame([[96,117],[96,59]])+pivot(96,59);
+  body=side({h:headP,s:sh,hip,arms:[[[70,79],[hip[0]+6,hip[1]-8]]],legs:[[[128,76],[139,115],10,0],[[121,80],[130,115],10,0]]});
+  fg=pad([hip[0]-10,hip[1]-8],[hip[0]+13,hip[1]-8],10);motion=phase?arrow('M80 106 L80 71',80,71,-90):'';break;}
+ case 'benchCrunch':{
+  const sh=phase?[65,65]:[53,87],hp=[107,89],h=phase?[51,52]:[36,83];
+  m=bench([23,99],[160,99])+roller(145,89);
+  body=side({h,s:sh,hip:hp,arms:[[[sh[0]+15,sh[1]-8],[sh[0]+20,sh[1]+2]]],legs:[[[129,65],[146,90],10,0],[[119,69],[138,91],10,0]]});
+  motion=phase?arrow('M28 84 Q33 62 49 53',49,53,-30):'';break;}
+ case 'candleRaise':{
+  m=rect(19,118,141,3,'#abbec7',1);
+  const hp=phase?[94,96]:[101,107];
+  body=side({h:[34,105],s:[51,107],hip:hp,arms:[[[74,113],[94,113]]],legs:phase?[[[91,62],[120,68],10,0],[[84,66],[112,72],10,0]]:[[[128,74],[151,82],9,0],[[121,79],[144,86],9,0]]});
+  motion=phase?arrow('M130 101 Q116 81 99 72',99,72,215):'';break;}
  case 'bench':{
   const elbow=phase?[76,39]:[69,72],hand=phase?[76,16]:[89,53];
   m=bench([32,84],[127,84])+frame([[38,118],[38,19],[60,19]])+frame([[151,118],[151,19],[128,19]]);
@@ -997,7 +970,7 @@ function exerciseScene(id,phase){
   const hands=phase?[[74,50],[106,50]]:[[74,13],[106,13]],elbows=phase?[[59,69],[121,69]]:[[65,27],[115,27]];
   m=frame([[23,118],[23,9],[157,9],[157,118]])+stack(140,62,14,48)+cable([90,9],[90,hands[0][1]-5])+pad([67,86],[113,86],8)+frame([[90,91],[90,119]]);
   body=front({y:33,shoulder:51,hip:83,arms:[[elbows[0],hands[0]],[elbows[1],hands[1]]],legs:seatedLegs});
-  fg=path(`M74 ${hands[0][1]+5}V${hands[0][1]-5}H106V${hands[1][1]+5}`,accent,4)+pad([69,88],[111,88],8);motion=phase?arrow('M133 20 L133 55',133,55,90):'';break;}
+  fg=rod([65,hands[0][1]],[115,hands[1][1]],accent,5)+pad([69,88],[111,88],8);motion=phase?arrow('M133 20 L133 55',133,55,90):'';break;}
  case 'lateral':case 'shoulder':case 'curls':case 'hammer':{
   let arms,weights;
   if(id==='lateral'){arms=phase?[[[49,46],[25,50]],[[131,46],[155,50]]]:[[[71,65],[65,88]],[[109,65],[115,88]]];weights=arms.map(a=>[...a[1],phase?0:90]);motion=phase?arrow('M47 84 Q28 79 26 60',26,60,-90)+arrow('M133 84 Q152 79 154 60',154,60,-90):'';}
@@ -1009,7 +982,7 @@ function exerciseScene(id,phase){
   let elbow,hand;if(id==='front'){elbow=phase?[106,43]:[79,68];hand=phase?[137,45]:[84,88];motion=phase?arrow('M117 83 Q139 69 139 53',139,53,-90):'';}
   else{elbow=[76,65];hand=phase?[81,89]:[99,56];m=frame([[148,118],[148,10],[125,10]])+stack(146,56,14,51)+cable([125,10],hand);motion=phase?arrow('M112 53 L112 83',112,83,90):'';}
   body=side({h:[69,20],s:[71,39],hip:[70,81],arms:[[elbow,hand],[[elbow[0]-5,elbow[1]+2],[hand[0]-5,hand[1]+2]]],legs:[[[75,99],[78,117],11,0],[[63,99],[60,117],10,0]]});
-  fg=id==='front'?dumbbell(...hand,phase?0:90):rod([hand[0]-8,hand[1]],[hand[0]+8,hand[1]],accent,5);break;}
+  fg=id==='front'?dumbbell(...hand,phase?0:90):rod([hand[0]-5,hand[1]-5],[hand[0]-9,hand[1]+5],accent,4)+rod([hand[0]+5,hand[1]-5],[hand[0]+9,hand[1]+5],accent,4);break;}
  case 'french':{
   const elbow=[67,43],hand=phase?[68,14]:[38,42];
   m=bench([30,83],[130,83]);
@@ -1051,7 +1024,7 @@ function motionSvg(id){
 function muscleSvg(id){
  const spec=ART[id];if(!spec)return '';
  const p=new Set(spec.parts),active='#168b7b',muted='#c5d3db',body='#dfe7eb';
- const frontParts=['chest','upperchest','shoulders','biceps','forearms','abs','hipflexors','quads'];
+ const frontParts=['chest','upperchest','shoulders','biceps','forearms','abs','hipflexors','quads','abductors','adductors'];
  const backParts=['back','lats','lowerback','triceps','glutes','hamstrings'];
  const views=[frontParts.some(k=>p.has(k))?'front':null,backParts.some(k=>p.has(k))?'back':null].filter(Boolean);
  const figure=(view)=>{const back=view==='back',patch=(part,d)=>`<path d="${d}" fill="${p.has(part)?active:muted}" stroke="#f3f7f8" stroke-width=".7"/>`;
@@ -1059,22 +1032,23 @@ function muscleSvg(id){
  const sides=back?patch('back','M24 19L40 19 43 35 32 45 21 35Z')+patch('lats','M22 30L30 35 30 48 25 44Z')+patch('lats','M42 30L34 35 34 48 39 44Z')+patch('lowerback','M28 38L36 38 38 53 26 53Z')+patch('glutes','M24 53L31 53 31 65 23 63Z')+patch('glutes','M33 53L40 53 41 63 33 65Z'):patch('chest','M23 22Q29 19 31 24L31 34 22 31Z')+patch('chest','M41 22Q35 19 33 24L33 34 42 31Z')+patch('upperchest','M23 21L31 20 31 25 23 26Z')+patch('upperchest','M41 21L33 20 33 25 41 26Z')+patch('abs','M28 35L36 35 37 53 27 53Z')+patch('hipflexors','M24 50L31 54 29 62 24 58Z')+patch('hipflexors','M40 50L33 54 35 62 40 58Z');
  const arms=patch('shoulders','M24 19L15 23 16 30 23 30Z')+patch('shoulders','M40 19L49 23 48 30 41 30Z')+patch(back?'triceps':'biceps','M15 30L22 32 18 44 12 43Z')+patch(back?'triceps':'biceps','M49 30L42 32 46 44 52 43Z')+patch('forearms','M12 45L18 46 15 59 9 58Z')+patch('forearms','M52 45L46 46 49 59 55 58Z');
  const legs=patch(back?'hamstrings':'quads','M24 64L31 65 28 81 21 79Z')+patch(back?'hamstrings':'quads','M40 64L33 65 36 81 43 79Z');
- return base+sides+arms+legs;
+ const hips=back?'':patch('abductors','M23 53L26 56 24 69 20 66Z')+patch('abductors','M41 53L38 56 40 69 44 66Z')+patch('adductors','M29 62L32 66 30 79 26 77Z')+patch('adductors','M35 62L32 66 34 79 38 77Z');return base+sides+arms+legs+hips;
  };
  return `<svg class="target-art" viewBox="0 0 ${64*views.length} 94" role="img" aria-label="Target muscles: ${esc(spec.where)}">${views.map((view,i)=>`<g transform="translate(${i*64} 0)">${figure(view)}</g>`).join('')}</svg>`;
 }
 function visualPanel(ex){
- const spec=['shoulder','triExt'].includes(ex.id)?ART[ex.id]:null;if(!spec)return `<div class="exercise-visual custom-visual"><div class="target-name">${esc(ex.muscle)}${ex.machine?' · Machine '+ex.machine:''}</div></div>`;
+ const spec=ART[ex.id];if(!spec)return `<div class="exercise-visual custom-visual"><div class="target-name">${esc(ex.muscle)}${ex.machine?' · Machine '+ex.machine:''}</div></div>`;
  return `<div class="exercise-visual"><div class="motion-panel"><div class="motion-frames">${motionSvg(ex.id)}</div><div class="motion-copy"><div class="motion-cue">${esc(spec.cue)}</div>${spec.uncertain?`<details class="visual-uncertain"><summary>Machine setup varies</summary><div>${esc(spec.uncertain)}</div></details>`:''}</div></div><div class="target-panel">${muscleSvg(ex.id)}<div class="target-name">${esc(spec.where)}</div></div></div>`;
 }
 
-const DEFAULT = {schema:1,custom:[],overrides:{},history:[],drafts:{},nextUp:{},nextLoads:{},exerciseOrder:{},prefs:{upperFrontRaise:false,restSeconds:75,exerciseRestSeconds:75,audioMode:"voice"},guided:{active:false,day:'full',id:null,index:0,restUntil:0,lastAction:null}};
-let state, day='full', page='workout', storageOK=true, toastTimer;
-const WORKOUT_ROTATION=['full'];
+const DEFAULT = {schema:2,custom:[],overrides:{},history:[],drafts:{},nextUp:{},nextLoads:{},exerciseOrder:{},prefs:{upperFrontRaise:false,restSeconds:90,exerciseRestSeconds:120,audioMode:"voice"},guided:{active:false,day:'a',id:null,index:0,restUntil:0,lastAction:null}};
+let state, day='a', page='workout', storageOK=true, toastTimer;
+const WORKOUT_ROTATION=['a','b','c'];
+const CARDIO={"a":{"kind":"Treadmill walk","minutes":20,"cue":"Walk briskly at a comfortable speed. Use a small incline only if it feels easy; avoid holding the rails."},"b":{"kind":"Stationary bike","minutes":20,"cue":"Set the seat for a slight knee bend at the bottom of the pedal stroke. Use light resistance and a steady cadence."},"c":{"kind":"Elliptical or brisk walk","minutes":20,"cue":"Use a comfortable stride and light resistance. If the elliptical feels awkward, choose a brisk treadmill walk instead."},"full":{"kind":"Brisk walk or bike","minutes":20,"cue":"Choose a comfortable, low-impact machine."}};
 function nextWorkoutDay(completedDay){return WORKOUT_ROTATION[(WORKOUT_ROTATION.indexOf(completedDay)+1)%WORKOUT_ROTATION.length];}
 function resumeWorkoutDay(){
- if(state.guided?.active&&WORKOUT_ROTATION.includes(state.guided.day))return state.guided.day;
- if(WORKOUT_ROTATION.includes(state.listDay))return state.listDay;
+ if(state.guided?.active&&(WORKOUT_ROTATION.includes(state.guided.day)||state.guided.day==='full'&&hasLegacyDraft()))return state.guided.day;
+ if(WORKOUT_ROTATION.includes(state.listDay)||state.listDay==='full'&&hasLegacyDraft())return state.listDay;
  const last=state.history.slice().reverse().find(session=>WORKOUT_ROTATION.includes(session?.day));
  return nextWorkoutDay(last?.day);
 }
@@ -1109,7 +1083,7 @@ function unusedMigrationTipOnFreshPagesSite(){
 function persist(){try{vault.people[profileId].data=state;vault.active=profileId;localStorage.setItem(PROFILE_KEY,JSON.stringify(vault));storageOK=true;}catch(e){storageOK=false;} }
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmt(n){ if(n===null||n===undefined||n==='')return '—';return Number(n).toLocaleString(undefined,{maximumFractionDigits:2}); }
-function getEx(id){const base=BASE.find(x=>x.id===id)||state.custom.find(x=>x.id===id);return base?{...base,...(state.overrides[id]||{})}:null;}
+function getEx(id){const base=BASE.find(x=>x.id===id)||state.custom.find(x=>x.id===id);if(!base)return null;const ex={...base,...(state.overrides[id]||{})};if(day==='full'&&state.drafts?.full?.[id]?.length)ex.sets=state.drafts.full[id].length;return ex;}
 function weightMode(ex){return ex.weightMode==='stack'||ex.weightMode==='fixed'?ex.weightMode:(STACK_EXERCISES.has(ex.id)?'stack':'fixed');}
 function weightStack(ex){return weightMode(ex)==='stack'?MACHINE_STACK[ex.unit]:null;}
 function adjustedWeight(ex, current, dir){
@@ -1163,7 +1137,7 @@ function getSuggestion(ex,sets){
  if(weights.length!==done.length)return {type:'reps',last,text:'Record the weight used, and aim for another controlled rep where you can.'};
  if(!weights.every(w=>w===weights[0]))return {type:'reps',last,text:'Weights varied last time. Build controlled reps at your chosen weight before increasing it.'};
  if(allMax){const next=adjustedWeight(ex,lastWeight,1);
-  if(next>lastWeight)return {type:'weight',value:next,last,text:`Goal reached on all sets. Consider ${fmt(next)} ${ex.unit}, starting near ${ex.min} reps with good form.`};
+  if(next>lastWeight)return {type:'weight',value:next,last,text:`Goal reached on all sets. If 2–3 more reps were possible, use the smallest available increase (suggested ${fmt(next)} ${ex.unit}) and return to ${ex.min} reps.`};
   return {type:'reps',last,text:'Goal reached; no higher weight is available. Consider another controlled rep.'};
  }
  return {type:'reps',last,text:'Keep the weight and try one more controlled rep where you can.'};
@@ -1199,13 +1173,14 @@ function ensureDraft(d){
 }
 function datestr(x){return new Date(x).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
 function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display='none';},3500);}
-const DAY_TITLES={full:'Full body'};
-function renderDaynav(){document.getElementById('daynav').innerHTML='';}
+const DAY_TITLES={a:'A · Full body',b:'B · Full body',c:'C · Full body',full:'Previous full-body plan'};
+function hasLegacyDraft(){return Object.values(state.drafts?.full||{}).some(sets=>Array.isArray(sets)&&sets.some(x=>x.done));}
+function renderDaynav(){const keys=WORKOUT_ROTATION.slice();if(hasLegacyDraft())keys.push('full');document.getElementById('daynav').innerHTML=keys.map((key,i)=>`<button type="button" class="daybtn ${key===day?'active':''}" data-day="${key}" aria-pressed="${key===day}"><small>${key==='full'?'Previous':'Day '+(i+1)}</small><strong>${key==='full'?'Previous draft':DAYS[key].short+' · Full body'}</strong></button>`).join('');}
 function plannedText(ex, sets){
  const selected=sets?.find(s=>!s.done)?.weight??sets?.[0]?.weight??state.nextLoads?.[ex.id]??ex.weight;
  if(selected===null||selected===undefined||selected==='')return weightStack(ex)?'Choose a weight to plan the next pin.':`Choose a weight, then flag +${fmt(ex.step)} ${ex.unit} for next time.`;
  const target=adjustedWeight(ex,selected,1);
- return weightStack(ex)&&target<=Number(selected)?'No higher stack weight.':`Next workout: ${fmt(target)} ${ex.unit}`;
+ return weightStack(ex)&&target<=Number(selected)?'No higher stack weight.':`Next workout: ${fmt(target)} ${ex.unit} (or smallest available increment)`;
 }
 function nextUpMarkup(ex,sets,compact=false){
  if(ex.unit==='bodyweight')return '';
@@ -1242,7 +1217,7 @@ function listOpenExercise(){
 }
 function listExerciseMeta(ex,sets){
  const loads=sets.filter(s=>s.weight!==null&&s.weight!==undefined).map(s=>s.weight),unique=[...new Set(loads)];
- const weight=ex.unit==='bodyweight'?'Bodyweight':unique.length===1?fmt(unique[0])+' '+ex.unit:unique.length>1?'Mixed weights':'Weight not set';
+ const weight=ex.unit==='bodyweight'?'Bodyweight':unique.length===1?fmt(unique[0])+' '+ex.unit:unique.length>1?'Mixed weights':'Choose lightest weight';
  return (ex.machine?'Machine '+ex.machine+' · ':'')+weight+' · '+(ex.min===ex.max?ex.max:ex.min+'–'+ex.max)+' reps';
 }
 function listExerciseStatus(sets){const done=sets.filter(s=>s.done).length;return done===sets.length?'✓ '+done+'/'+sets.length:done+'/'+sets.length;}
@@ -1257,7 +1232,7 @@ function renderCard(ex,expanded=false){const sets=state.drafts[day][ex.id],last=
  const rows=sets.map((s,i)=>`<div class="set-row ${s.done?'checked':''}"><span class="set-num">${i+1}</span>${body?`<div class="last" style="text-align:center">BW</div>`:`<input aria-label="${esc(ex.name)} set ${i+1} weight" data-id="${ex.id}" data-index="${i}" data-field="weight" type="number" inputmode="decimal" min="0" step="any" class="set-input" value="${s.weight??''}" placeholder="–">`}<input aria-label="${esc(ex.name)} set ${i+1} reps" data-id="${ex.id}" data-index="${i}" data-field="reps" type="number" inputmode="numeric" min="0" max="100" step="1" class="set-input" value="${s.reps??''}" placeholder="–"><input aria-label="Mark ${esc(ex.name)} set ${i+1} complete" data-id="${ex.id}" data-index="${i}" data-field="done" type="checkbox" class="done" ${s.done?'checked':''}></div>`).join('');
  const lastText=last?`Last logged ${datestr(last.session.date)}: ${last.entry.sets.filter(s=>s.done).map(s=>body?`${s.reps} reps`:`${fmt(s.weight)}×${s.reps}`).join(', ')}`:'No logged sessions yet';
  const ids=currentIds(day),next=ids[ids.indexOf(ex.id)+1];
- return header+`<div class="list-exercise-body" id="list-body-${esc(ex.id)}"><div class="ex-tools"><div class="adjust">${body?'<span class="adjust-label">Bodyweight</span>':`<span class="adjust-label">All weights</span><button class="mini" type="button" aria-label="Decrease ${esc(ex.name)} weight" data-adjust="${ex.id}" data-direction="-1">−</button><button class="mini" type="button" aria-label="Increase ${esc(ex.name)} weight" data-adjust="${ex.id}" data-direction="1">+</button>`}</div><div class="adjust"><span class="adjust-label">All reps</span><button class="mini" type="button" aria-label="Decrease ${esc(ex.name)} reps" data-reps-adjust="${ex.id}" data-direction="-1">−</button><button class="mini" type="button" aria-label="Increase ${esc(ex.name)} reps" data-reps-adjust="${ex.id}" data-direction="1">+</button></div></div>${progressionMarkup(ex,sets,true)}<div class="set-head"><span>SET</span><span>${body?'WEIGHT':esc(label.toUpperCase())}</span><span>REPS</span><span style="text-align:center">DONE</span></div>${rows}${nextUpMarkup(ex,sets)}<div class="cardfoot"><button type="button" class="btn" data-all="${esc(ex.id)}">Mark all ✓</button>${next?`<button type="button" class="btn list-next" data-list-next="${esc(next)}">Next exercise →</button>`:''}</div><details class="list-exercise-details"><summary>Exercise guide &amp; history</summary>${visualPanel(ex)}${ex.note?`<div class="note" dir="auto">${esc(ex.note)}</div>`:''}<div class="list-detail-footer"><span class="last">${esc(lastText)}</span><button type="button" class="btn" data-edit="${esc(ex.id)}">Edit targets</button></div></details></div></article>`;
+ return header+`<div class="list-exercise-body" id="list-body-${esc(ex.id)}"><div class="ex-tools"><div class="adjust">${body?'<span class="adjust-label">Bodyweight</span>':`<span class="adjust-label">All weights</span><button class="mini" type="button" aria-label="Decrease ${esc(ex.name)} weight" data-adjust="${ex.id}" data-direction="-1">−</button><button class="mini" type="button" aria-label="Increase ${esc(ex.name)} weight" data-adjust="${ex.id}" data-direction="1">+</button>`}</div><div class="adjust"><span class="adjust-label">All reps</span><button class="mini" type="button" aria-label="Decrease ${esc(ex.name)} reps" data-reps-adjust="${ex.id}" data-direction="-1">−</button><button class="mini" type="button" aria-label="Increase ${esc(ex.name)} reps" data-reps-adjust="${ex.id}" data-direction="1">+</button></div></div>${progressionMarkup(ex,sets,true)}<div class="set-head"><span>SET</span><span>${body?'WEIGHT':esc(label.toUpperCase())}</span><span>REPS</span><span style="text-align:center">DONE</span></div>${rows}${nextUpMarkup(ex,sets)}<div class="cardfoot"><button type="button" class="btn" data-all="${esc(ex.id)}">Mark all ✓</button>${next?`<button type="button" class="btn list-next" data-list-next="${esc(next)}">Next exercise →</button>`:''}</div><details class="list-exercise-details"><summary>Exercise guide · English &amp; history</summary>${visualPanel(ex)}${ex.note?`<div class="note" dir="auto">${esc(ex.note)}</div>`:''}<div class="list-detail-footer"><span class="last">${esc(lastText)}</span><button type="button" class="btn" data-edit="${esc(ex.id)}">Edit targets</button></div></details></div></article>`;
 }
 let orderDay=null,orderDraft=[];
 function openExerciseOrder(){
@@ -1297,11 +1272,11 @@ function saveExerciseOrder(){
 function renderWorkout(){
  ensureDraft(day);renderDaynav();const info=DAYS[day],ids=currentIds(day),stats=countDone();
  const openId=listOpenExercise();
- let out=`<div class="day-overview"><strong>Full body · 3 times/week · ${ids.length} exercises · ${stats.total} sets</strong></div><div class="sectionHead"><button class="btn accent" id="startGuided" type="button">Start guided workout</button><button class="btn" id="toggleHipMachine" type="button">${state.prefs.totalHip?'Use machine 8 (seated hips)':'Use machine 9 (total hip)'}</button></div><div class="sectionHead exercise-head"><div><h2>Exercises</h2></div><div class="section-actions"><button type="button" class="btn" id="openExerciseOrder" aria-label="Change exercise order">↕ Order</button><button type="button" class="btn" id="addExercise">+ Add</button></div></div>`;
+ let out=`<div class="day-overview"><strong>${esc(info.label)} · ${ids.length} exercises · ${stats.total} sets</strong><p class="audio-hint" style="margin:5px 0 0">${esc(info.description)} · Train on nonconsecutive days.</p></div><div class="sectionHead"><button class="btn accent" id="startGuided" type="button">Start guided workout</button>${info.order.includes('totalHip')?`<button class="btn" id="toggleHipMachine" type="button">${state.prefs.totalHip?'Use machine 8 (seated hips)':'Use machine 9 (total hip)'}</button>`:''}</div><div class="session-timeline"><div><b>5 min</b><small>Easy warm-up</small></div><div><b>25–30 min</b><small>Strength</small></div><div><b>${CARDIO[day].minutes}–25 min</b><small>${esc(CARDIO[day].kind)}</small></div><div><b>5 min</b><small>Cool-down</small></div></div><p class="session-target">Approximately one hour · cardio at a conversational pace</p><details class="workout-options starter-advice"><summary>Beginner starting weights &amp; progression</summary><p>Warm up for 5–10 minutes and practice each new movement without load. Aim for 8–12 smooth reps, finishing each set with about 2–3 reps still possible. The listed loads are trials, not requirements: choose a lower available weight if needed. 0 kg means no added weight. For a blank weight, use the lightest available setting and enter what the machine displays.</p><p>Start with two sets. When both sets reach 12 controlled reps and you still have 2–3 reps in reserve, increase by the smallest available increment and return to 8 reps. Rest longer than the timer if needed. After 2–4 comfortable weeks, optionally add a third set using Edit targets.</p></details><div class="sectionHead exercise-head"><div><h2>Exercises</h2></div><div class="section-actions"><button type="button" class="btn" id="openExerciseOrder" aria-label="Change exercise order">↕ Order</button><button type="button" class="btn" id="addExercise">+ Add</button></div></div>`;
  if(!storageOK)out+='<div class="banner">Storage unavailable. Export a backup before closing.</div>';
  let group=null;
  for(const id of ids){const ex=getEx(id);if(!ex)continue;if(ex.muscle!==group){group=ex.muscle;out+=`<div class="muscle"><h3>${esc(group)}</h3><div class="rule"></div></div>`;}out+=renderCard(ex,id===openId);}
- out+=`<details class="workout-options"><summary>Workout options</summary><div class="utility">${day==='upper'?`<button class="btn" data-swap="true" type="button">⇄ ${state.prefs.upperFrontRaise?'Use shoulder press':'Use front raises'}</button>`:''}<button class="btn" type="button" id="markAll">Mark all sets</button><button class="btn danger" type="button" id="resetDraft">Reset draft</button></div><p class="audio-hint">Increase weight once you reach the rep goal with good form.</p>${day==='upper'?'<p class="audio-hint">Your original A plan did not specify an ab exercise.</p>':''}</details>`;
+ out+=`<details class="workout-options"><summary>Workout options</summary><div class="utility">${day==='upper'?`<button class="btn" data-swap="true" type="button">⇄ ${state.prefs.upperFrontRaise?'Use shoulder press':'Use front raises'}</button>`:''}<button class="btn" type="button" id="markAll">Mark all sets</button><button class="btn danger" type="button" id="resetDraft">Reset draft</button></div><p class="audio-hint">Increase weight only when both sets reach the rep goal with good form and 2–3 reps in reserve.</p>${day==='upper'?'<p class="audio-hint">Your original A plan did not specify an ab exercise.</p>':''}</details>`;
  document.getElementById('workoutContent').innerHTML=out;updateFooter();
 }
 function countDone(){ensureDraft(day);let total=0,done=0;for(const id of currentIds(day)){const sets=state.drafts[day][id]||[];total+=sets.length;done+=sets.filter(x=>x.done).length;}return {total,done};}
@@ -1317,12 +1292,12 @@ function adjustAll(id,dir){const ex=getEx(id);for(const s of state.drafts[day][i
 function adjustReps(id,dir){for(const s of state.drafts[day][id])s.reps=Math.max(1,Math.min(100,Number(s.reps??getEx(id).min)+dir));persist();renderWorkout();}
 function applySuggestion(id){const ex=getEx(id),sets=state.drafts[day][id],sug=getSuggestion(ex,sets);if(!sug||sug.type!=='weight')return;sets.filter(s=>!s.done).forEach(s=>{s.weight=sug.value;s.reps=ex.min;});persist();renderWorkout();toast(`Set remaining sets to ${sug.value} ${ex.unit}, aiming for ${ex.min} reps.`);}
 function markAll(id){if(id){state.drafts[day][id].forEach(s=>s.done=true);}else{currentIds(day).forEach(key=>state.drafts[day][key].forEach(s=>s.done=true));}persist();renderWorkout();}
-function saveSession(){let {done,total}=countDone();if(!done){if(!confirm(`No sets are checked. Save all ${total} sets as completed?`))return;markAll(null);done=total;}
+function saveSession(){let {done,total}=countDone();if(!done){toast('Mark the sets you actually completed before saving.');return;}
  const entries=currentIds(day).map(id=>({id,sets:clone(state.drafts[day][id])})).filter(e=>e.sets.some(s=>s.done));
  const invalid=entries.some(e=>e.sets.some(s=>s.done&&(s.reps===null||!Number.isFinite(Number(s.reps))||Number(s.reps)<1)));
  if(invalid){toast('Add reps for every checked set before saving.');return;}
  const date=new Date().toISOString(),completedDay=day,label=DAYS[completedDay].label,nextDay=nextWorkoutDay(completedDay),beforeSave=clone(state);
- state.history.push({id:`s${Date.now()}-${Math.random().toString(36).slice(2,7)}`,day,date,entries});
+ pauseStage();const timed=state.cardioDrafts?.[day]?.timers||{};const cardioLog=Object.fromEntries(Object.entries(timed).map(([k,t])=>[k,timerElapsed(t)]));state.history.push({id:`s${Date.now()}-${Math.random().toString(36).slice(2,7)}`,day,date,entries,cardio:cardioLog});if(state.cardioDrafts)delete state.cardioDrafts[day];
  applyPlannedIncreases(entries);
  delete state.drafts[completedDay];if(state.draftBaselines)delete state.draftBaselines[completedDay];delete state.listOpen[completedDay];state.listDay=nextDay;ensureDraft(completedDay);if(state.guided)state.guided={...defaultGuided(),active:false,day:nextDay};persist();
  if(!storageOK){state=beforeSave;vault.people[profileId].data=state;render();toast('Could not save. Your workout is still open. Retry or export a backup.');return;}
@@ -1344,16 +1319,28 @@ function exportBackup(){const data={app:'ChaverFullBody',profile:vault.people[pr
 async function importBackup(file){if(!file)return;try{const text=await file.text();const raw=JSON.parse(text);if(raw.app!=='ChaverFullBody')throw Error('Choose a backup exported from this full-body version');const d=raw.data??raw;if(!Array.isArray(d.history)||!Array.isArray(d.custom)||!d.drafts||typeof d.overrides!=='object')throw Error('Not a חבר באימון backup');if(!confirm(`Restore this backup? It will replace ${state.history.length} saved workout(s) on this device with ${d.history.length} from the backup.`))return;state={...clone(DEFAULT),...d};normaliseGuided();day=resumeWorkoutDay();persist();render();document.getElementById('migrationTip').classList.add('hide');toast('Backup restored.');}catch(e){toast(`Could not import: ${e.message}`);}finally{document.getElementById('importFile').value='';}}
 function setPage(p){page=p;document.getElementById('workoutPage').classList.toggle('hide',p!=='workout');document.getElementById('progressPage').classList.toggle('hide',p!=='progress');document.getElementById('navWorkout').classList.toggle('active',p==='workout');document.getElementById('navProgress').classList.toggle('active',p==='progress');document.getElementById('navWorkout').setAttribute('aria-pressed',String(p==='workout'));document.getElementById('navProgress').setAttribute('aria-pressed',String(p==='progress'));updateWorkoutView();if(p==='progress')renderProgress();}
 
-function defaultGuided(){return {active:false,day:'full',id:null,index:0,restUntil:0,restLength:0,restFinished:false,lastAction:null};}
+function cardioDraft(d=day){state.cardioDrafts??={};return state.cardioDrafts[d]??={stage:'warmup',timers:{}};}
+function timerConfig(stage){return stage==='warmup'?{title:'Warm-up',kind:'Easy walk or bike',minutes:5,cue:'Gradually build from an easy pace. Then practice the first movement with no or minimal load.'}:stage==='cooldown'?{title:'Cool-down',kind:'Easy walking or pedaling',minutes:5,cue:'Slow down gradually. Let breathing return to normal; finish with gentle comfortable movement.'}:{title:'Cardio',...CARDIO[day],cue:CARDIO[day].cue+' Aim for moderate effort: able to talk in sentences, not sing. Slow down if needed.'};}
+function timedStage(stage=cardioDraft().stage){return ['warmup','cardio','cooldown'].includes(stage);}
+function stageTimer(stage=cardioDraft().stage){const draft=cardioDraft();return draft.timers[stage]??={elapsed:0,start:0,target:timerConfig(stage).minutes*60};}
+function timerElapsed(t){return Math.min(t.target,Math.max(0,t.elapsed+(t.start?Math.floor((Date.now()-t.start)/1000):0)));}
+function pauseStage(){const d=cardioDraft();if(!timedStage(d.stage))return;const t=stageTimer();t.elapsed=timerElapsed(t);t.start=0;persist();}
+function toggleStageTimer(){const t=stageTimer();if(t.start){pauseStage();}else if(t.elapsed<t.target){t.start=Date.now();persist();}renderGuided();}
+function advanceStage(){const d=cardioDraft();if(!timedStage(d.stage))return;pauseStage();d.stage=d.stage==='warmup'?'strength':d.stage==='cardio'?'cooldown':'done';persist();renderGuided();guidedScrollTop();}
+function extendCardio(){const t=stageTimer();t.target+=300;persist();renderGuided();}
+function refreshCardio(){const d=cardioDraft();if(!timedStage(d.stage))return;const t=stageTimer();const remain=Math.max(0,t.target-timerElapsed(t));const clock=document.getElementById('cardioClock');if(clock)clock.textContent=formatRest(remain);const bar=document.getElementById('cardioBar');if(bar)bar.style.width=(100*timerElapsed(t)/t.target)+'%';if(!remain&&t.start){pauseStage();if(!document.hidden)gymCue('ready');renderGuided();}}
+function renderTimedStage(){const draft=cardioDraft(),stage=draft.stage,c=timerConfig(stage),t=stageTimer(),remaining=t.target-timerElapsed(t);const next=stage==='warmup'?'Start strength':stage==='cardio'?'Continue to cool-down':'Review & save';document.getElementById('guidedContent').innerHTML=`<div class="guided-head"><div class="guided-session-header"><div class="guided-day">${esc(DAY_TITLES[day])} · ${esc(c.title)}</div><div class="guided-session-tools"><button class="btn ghost" id="guidedExit" type="button">Exit to list</button></div></div></div><section class="panel cardio-panel"><div class="session-step">${stage==='warmup'?'STEP 1 OF 4':stage==='cardio'?'STEP 3 OF 4':'STEP 4 OF 4'}</div><h2>${esc(c.kind)}</h2><p>${esc(c.cue)}</p><div class="cardio-clock" id="cardioClock" role="timer">${formatRest(remaining)}</div><div class="guided-track"><div id="cardioBar" style="width:${100*timerElapsed(t)/t.target}%"></div></div><div class="cardio-actions"><button class="btn accent" id="toggleCardioTimer" type="button" ${remaining<=0?'disabled':''}>${t.start?'Pause timer':timerElapsed(t)>0?'Resume timer':'Start timer'}</button>${stage==='cardio'?'<button class="btn" id="extendCardio" type="button">+ 5 minutes</button>':''}<button class="btn ghost" id="resetCardioTimer" type="button">Reset timer</button></div><p>${remaining===0?'✓ Time complete.':t.start?'Timer is running.':'Start the timer when you are ready.'} You may continue early if you need to.</p></section>`;document.getElementById('guidedDockNav').classList.add('hide');document.getElementById('guidedUndo').disabled=true;document.getElementById('guidedFinish').classList.add('hide');document.getElementById('guidedPrimary').disabled=false;document.getElementById('guidedPrimary').textContent=next;document.getElementById('floatingRest').classList.add('hide');}
+function defaultGuided(){return {active:false,day:'a',id:null,index:0,restUntil:0,restLength:0,restFinished:false,lastAction:null};}
 function normaliseGuided(){
  state.listOpen=state.listOpen&&typeof state.listOpen==='object'&&!Array.isArray(state.listOpen)?state.listOpen:{};
  state.nextUp=state.nextUp&&typeof state.nextUp==='object'?state.nextUp:{};
  state.nextLoads=state.nextLoads&&typeof state.nextLoads==='object'?state.nextLoads:{};
- state.prefs={upperFrontRaise:false,restSeconds:75,exerciseRestSeconds:75,audioMode:'voice',podcastMode:profileId==='local',podcastAudio:'off',podcastKeepAwake:true,...(state.prefs||{})};
+ state.prefs={upperFrontRaise:false,restSeconds:90,exerciseRestSeconds:120,audioMode:'voice',podcastMode:profileId==='local',podcastAudio:'off',podcastKeepAwake:true,...(state.prefs||{})};
  state.guided={...defaultGuided(),...(state.guided||{})};
- if(!DAYS[state.guided.day])state.guided.day='full';
- if(![0,30,45,60,75,90,120,180].includes(Number(state.prefs.restSeconds)))state.prefs.restSeconds=75;
- if(![0,60,75,90,120,180,240].includes(Number(state.prefs.exerciseRestSeconds)))state.prefs.exerciseRestSeconds=75;
+ if(!DAYS[state.guided.day]||state.guided.day==='full'&&!hasLegacyDraft())state.guided={...defaultGuided()};
+ if(state.schema!==2){if(Number(state.prefs.restSeconds)===75&&Number(state.prefs.exerciseRestSeconds)===75){state.prefs.restSeconds=90;state.prefs.exerciseRestSeconds=120;}if(state.listDay==='full'&&!hasLegacyDraft())state.listDay='a';for(const ex of state.custom||[]){if(ex.days?.includes('full')&&!ex.days.includes('a'))ex.days.push('a');}state.schema=2;}
+ if(![0,30,45,60,75,90,120,180].includes(Number(state.prefs.restSeconds)))state.prefs.restSeconds=90;
+ if(![0,60,75,90,120,180,240].includes(Number(state.prefs.exerciseRestSeconds)))state.prefs.exerciseRestSeconds=120;
  if(!['off','chime','voice'].includes(state.prefs.audioMode))state.prefs.audioMode='voice';
  if(!['off','chime'].includes(state.prefs.podcastAudio))state.prefs.podcastAudio='off';
  if(state.guided.restUntil&&!state.guided.restLength)state.guided.restLength=state.prefs.restSeconds;
@@ -1460,8 +1447,8 @@ function activePositions(){ensureDraft(day);return currentIds(day).flatMap(id=>(
 function allGuideDone(){const seq=activePositions();return seq.length>0&&seq.every(p=>state.drafts[day][p.id]?.[p.index]?.done);}
 function findGuidePending(after=-1){const seq=activePositions();if(!seq.length)return null;for(let i=1;i<=seq.length;i++){const p=seq[(after+i)%seq.length];if(!state.drafts[day][p.id]?.[p.index]?.done)return p;}return null;}
 function guideCurrent(){const g=state.guided;const seq=activePositions();if(!seq.length)return null;if(!currentIds(day).includes(g.id)||!state.drafts[day][g.id]?.[g.index]){const p=findGuidePending()||seq[0];g.id=p.id;g.index=p.index;}return {id:g.id,index:g.index};}
-function startGuided(){normaliseGuided();armGymAudio();const g=state.guided;const changing=g.day!==day;g.active=true;g.review=false;g.day=day;if(changing){g.id=null;g.index=0;g.lastAction=null;cancelRest();}const pos=guideCurrent();if(!allGuideDone()&&pos&&state.drafts[day][pos.id][pos.index].done){const found=findGuidePending();if(found){g.id=found.id;g.index=found.index;}}persist();updateWorkoutView();window.scrollTo({top:0,behavior:'instant'});}
-function exitGuided(){guideFieldsSaveIfActive();if(state.guided){state.listDay=day;state.listOpen[day]=state.guided.id||listOpenExercise();state.guided.active=false;cancelRest();}if('speechSynthesis' in window)window.speechSynthesis.cancel();persist();renderWorkout();updateWorkoutView();window.scrollTo({top:0,behavior:'instant'});toast('Returned to workout list. Draft kept; no workout saved.');}
+function startGuided(){normaliseGuided();armGymAudio();const g=state.guided;const changing=g.day!==day;g.active=true;g.review=false;g.day=day;if(cardioDraft().stage==='warmup'&&countDone().done>0)cardioDraft().stage='strength';if(changing){g.id=null;g.index=0;g.lastAction=null;cancelRest();}const pos=guideCurrent();if(!allGuideDone()&&pos&&state.drafts[day][pos.id][pos.index].done){const found=findGuidePending();if(found){g.id=found.id;g.index=found.index;}}persist();updateWorkoutView();window.scrollTo({top:0,behavior:'instant'});}
+function exitGuided(){guideFieldsSaveIfActive();pauseStage();if(state.guided){state.listDay=day;state.listOpen[day]=state.guided.id||listOpenExercise();state.guided.active=false;cancelRest();}if('speechSynthesis' in window)window.speechSynthesis.cancel();persist();renderWorkout();updateWorkoutView();window.scrollTo({top:0,behavior:'instant'});toast('Returned to workout list. Draft kept; no workout saved.');}
 function updateWorkoutView(){const isWorkout=page==='workout',guided=isWorkout&&!!state.guided?.active;document.body.classList.toggle('guided-active',guided);document.getElementById('workoutContent').classList.toggle('hide',guided);document.getElementById('daynav').classList.toggle('hide',guided||!isWorkout);document.getElementById('guidedPage').classList.toggle('hide',!guided);updateFooter();document.getElementById('guidedActionbar').classList.toggle('hide',!guided);if(guided)renderGuided();else document.getElementById('floatingRest').classList.add('hide');updateWakeLock();}
 function openGymSettings(){
  normaliseGuided();
@@ -1505,7 +1492,7 @@ function finishGuidedEarly(){
  if(done<total&&!confirm(`Finish and save ${done}/${total} sets? Unfinished sets will not be logged.`))return;
  saveSession();
 }
-function guideComplete(){armGymAudio();const g=state.guided;if(!g?.active)return;guideFieldsSave();if(allGuideDone()){saveSession();return;}const p=guideCurrent(),s=state.drafts[day]?.[p.id]?.[p.index],ex=getEx(p.id);if(!s||!ex)return;if(!Number.isInteger(s.reps)||s.reps<1||s.reps>100){guideError('Enter the number of reps you completed.');return;}if(ex.unit!=='bodyweight'&&(s.weight===null||!Number.isFinite(s.weight)||s.weight<0)){guideError('Enter the weight used for this set.');return;}if(s.done){const next=findGuidePending(activePositions().findIndex(x=>x.id===p.id&&x.index===p.index));if(next){g.id=next.id;g.index=next.index;persist();renderGuided();guidedScrollTop();}return;}
+function guideComplete(){armGymAudio();const g=state.guided;if(!g?.active)return;if(timedStage()){advanceStage();return;}guideFieldsSave();if(allGuideDone()){if(cardioDraft().stage==='done'){saveSession();return;}cardioDraft().stage='cardio';persist();renderGuided();guidedScrollTop();return;}const p=guideCurrent(),s=state.drafts[day]?.[p.id]?.[p.index],ex=getEx(p.id);if(!s||!ex)return;if(!Number.isInteger(s.reps)||s.reps<1||s.reps>100){guideError('Enter the number of reps you completed.');return;}if(ex.unit!=='bodyweight'&&(s.weight===null||!Number.isFinite(s.weight)||s.weight<0)){guideError('Enter the weight used for this set.');return;}if(s.done){const next=findGuidePending(activePositions().findIndex(x=>x.id===p.id&&x.index===p.index));if(next){g.id=next.id;g.index=next.index;persist();renderGuided();guidedScrollTop();}return;}
  s.done=true;g.lastAction={day,id:p.id,index:p.index};const seq=activePositions(),cur=seq.findIndex(x=>x.id===p.id&&x.index===p.index),next=findGuidePending(cur);
  gymCue('confirm');
  if(next){
@@ -1515,15 +1502,15 @@ function guideComplete(){armGymAudio();const g=state.guided;if(!g?.active)return
   lastCountdownSecond=null;
   if(switching)gymTransitionToExercise(getEx(next.id)?.name||'exercise');
   if(!seconds)gymNotifyReady();
- }else{cancelRest();}
- persist();renderGuided();guidedScrollTop();if(next)toast(`${ex.name} · Set ${p.index+1} recorded`);else {gymSpeak('Workout complete. Great work.');toast('All sets complete! Review and save your workout.');}}
+ }else{cancelRest();cardioDraft().stage='cardio';}
+ persist();renderGuided();guidedScrollTop();if(next)toast(`${ex.name} · Set ${p.index+1} recorded`);else {gymSpeak('Strength complete. Time for cardio.');toast('Strength complete! Next: cardio.');}}
 
 function guideError(message){const e=document.getElementById('guideValidation');if(e){e.textContent=message;e.classList.remove('hide');}else toast(message);}
 function undoGuide(){const g=state.guided,a=g?.lastAction;if(!a||a.day!==day||!state.drafts[day]?.[a.id]?.[a.index])return;guideFieldsSave();state.drafts[day][a.id][a.index].done=false;g.id=a.id;g.index=a.index;g.lastAction=null;cancelRest();persist();renderGuided();guidedScrollTop();toast('Set unmarked. You can edit it and complete it again.');}
 function timeRemaining(){return Math.max(0,Math.ceil(((state.guided?.restUntil||0)-Date.now())/1000));}
 function formatRest(sec){return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;}
 function refreshRest(quiet=false){
- const g=state.guided,clock=document.getElementById('guidedRestClock');if(!g)return;
+ const g=state.guided,clock=document.getElementById('guidedRestClock');if(!g)return;if(g.active&&timedStage()){refreshCardio();return;}
  const until=g.restUntil||0,remaining=timeRemaining();
  if(clock)clock.textContent=remaining?formatRest(remaining):'Ready';
  document.getElementById('floatingRest').classList.add('hide');
@@ -1547,12 +1534,12 @@ function refreshRest(quiet=false){
   lastCountdownSecond=remaining;if(!quiet&&!document.hidden)gymCue('countdown');
  }
 }
-function renderGuided(){if(!state.guided?.active)return;normaliseGuided();const g=state.guided;day=g.day;ensureDraft(day);const ids=currentIds(day),pos=guideCurrent(),stats=guideDoneStats(),finished=allGuideDone(),ratio=stats.total?Math.round(stats.done/stats.total*100):0,action=document.getElementById('guidedActionbar');
+function renderGuided(){if(!state.guided?.active)return;normaliseGuided();const g=state.guided;day=g.day;ensureDraft(day);if(timedStage()){renderTimedStage();return;}const ids=currentIds(day),pos=guideCurrent(),stats=guideDoneStats(),finished=allGuideDone(),ratio=stats.total?Math.round(stats.done/stats.total*100):0,action=document.getElementById('guidedActionbar');
  let out=`<div class="guided-head"><div class="guided-session-header"><div class="guided-day">${esc(DAY_TITLES[day])}</div><div class="guided-session-tools"><button type="button" class="btn ghost" id="guidedProgress" aria-label="Workout progress">Stats</button><button type="button" class="btn ghost" id="guidedExit" aria-label="Exit guided workout without saving">Exit to list</button><button type="button" class="btn ghost" id="guidedSettings" aria-label="Settings" title="Settings"><span aria-hidden="true" style="font-size:19px">⚙</span></button></div></div><div class="guided-progressline"><span class="guided-count">${stats.done}/${stats.total} sets · ${ratio}%</span><button type="button" class="podcast-toggle" id="togglePodcast" aria-pressed="${podcastMode()}">Podcast ${podcastMode()?'on':'off'}</button>${podcastMode()?'<span class="podcast-status" id="podcastWakeStatus" role="status"></span>':''}</div><div class="guided-track" role="progressbar" aria-label="Workout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ratio}"><div style="width:${ratio}%"></div></div></div>`;
  if(!ids.length){out+='<div class="empty">No exercises in this workout. Return to the list to add an exercise.</div>';}
- else if(finished&&!g.review){out+=`<div class="guided-finish"><div class="tick">✓</div><h3>Workout completed!</h3><p>${stats.done} sets · ${ids.length} exercises</p></div><div class="guided-navigation"><button type="button" class="btn" id="guidedRevisit">Review sets</button><button type="button" class="btn" id="guidedExitAlt" aria-label="Exit guided workout without saving">Exit to list</button></div>`;}
+ else if(finished&&!g.review){out+=`<div class="guided-finish"><div class="tick">✓</div><h3>${cardioDraft().stage==='done'?'Workout completed!':'Strength completed!'}</h3><p>${stats.done} sets · ${ids.length} exercises${cardioDraft().stage==='done'?' · cardio and cool-down recorded if timed':''}</p></div><div class="guided-navigation"><button type="button" class="btn" id="guidedRevisit">Review sets</button><button type="button" class="btn" id="guidedExitAlt" aria-label="Exit guided workout without saving">Exit to list</button></div>`;}
  else if(pos){const ex=getEx(pos.id),s=state.drafts[day][pos.id][pos.index],arr=state.drafts[day][pos.id],body=ex.unit==='bodyweight',exIndex=ids.indexOf(pos.id)+1,remaining=timeRemaining(),rest=state.prefs.restSeconds;
- out+=`<div class="guided-title-row"><div><h2>${esc(ex.name)}</h2><p>${exIndex}/${ids.length} exercises · ${ex.machine?'Machine '+ex.machine+' · ':''}${esc(ex.muscle)} · ${ex.min===ex.max?ex.max:ex.min+'–'+ex.max} reps</p></div><span class="guided-complete-chip">${arr.filter(x=>x.done).length}/${arr.length} sets</span></div>${remaining?`<div class="rest-coach" role="timer" aria-label="Rest countdown"><div class="rest-coach-top"><div><div class="rest-coach-kicker">${g.restType==='exercise'?'Rest before exercise':'Rest between sets'}</div><div class="rest-coach-description" id="restStatus">Set ${pos.index+1} next</div></div><div class="rest-coach-time" id="guidedRestClock">${formatRest(remaining)}</div><button class="rest-skip" type="button" id="guidedSkipRest" aria-label="Skip rest">Skip →</button></div><div class="rest-progress"><div id="restProgressBar" style="width:${100*remaining/Math.max(1,g.restLength||rest)}%"></div></div></div>`:`<div class="rest-status">${g.restFinished||g.restUntil?'✓ Rest complete · ':'✓ '}Ready for set ${pos.index+1}</div><span class="hide" id="guidedRestClock">Ready</span>`}<div class="guided-card" id="guidedSwipeArea"><div class="guided-setbar" aria-label="Choose a set">${arr.map((r,i)=>`<button type="button" data-guide-set="${i}" class="${r.done?'done-chip ':''}${pos.index===i?'selected-chip':''}" aria-pressed="${pos.index===i}">${r.done?'✓ ':''}Set ${i+1}</button>`).join('')}</div><div class="guided-focus"><div class="guided-focus-heading"><b>Set ${pos.index+1} of ${arr.length}</b><span>${s.done?'✓ Recorded':''}</span></div><div class="guided-inputs"><div><label class="guided-field-label" for="guidedWeight">WEIGHT ${body?'':'('+esc(ex.unit)+(!weightStack(ex)&&['lateral','front','curls','hammer','splitSquat'].includes(ex.id)?' / hand':'')+')'}</label>${body?'<div class="guided-bw">Bodyweight</div>':`<div class="guided-adjust"><button type="button" data-guide-adjust="weight" data-dir="-1" aria-label="Decrease weight">−</button><input id="guidedWeight" type="number" inputmode="decimal" min="0" step="any" data-guided-field="weight" value="${s.weight??''}" placeholder="${esc(ex.unit)}"><button type="button" data-guide-adjust="weight" data-dir="1" aria-label="Increase weight">+</button></div>`}</div><div><label class="guided-field-label" for="guidedReps">REPS</label><div class="guided-adjust"><button type="button" data-guide-adjust="reps" data-dir="-1" aria-label="Decrease reps">−</button><input id="guidedReps" type="number" inputmode="numeric" min="1" max="100" step="1" data-guided-field="reps" value="${s.reps??''}" placeholder="0"><button type="button" data-guide-adjust="reps" data-dir="1" aria-label="Increase reps">+</button></div></div></div><p id="guideValidation" class="guided-error hide" role="alert"></p></div><details class="podcast-exercise-details"><summary>Exercise guide</summary>${visualPanel(ex)}${ex.note?`<div class="note" dir="auto">${esc(ex.note)}</div>`:''}</details></div>`;
+ out+=`<div class="guided-title-row"><div><h2>${esc(ex.name)}</h2><p>${exIndex}/${ids.length} exercises · ${ex.machine?'Machine '+ex.machine+' · ':''}${esc(ex.muscle)} · ${ex.min===ex.max?ex.max:ex.min+'–'+ex.max} reps</p></div><span class="guided-complete-chip">${arr.filter(x=>x.done).length}/${arr.length} sets</span></div>${remaining?`<div class="rest-coach" role="timer" aria-label="Rest countdown"><div class="rest-coach-top"><div><div class="rest-coach-kicker">${g.restType==='exercise'?'Rest before exercise':'Rest between sets'}</div><div class="rest-coach-description" id="restStatus">Set ${pos.index+1} next</div></div><div class="rest-coach-time" id="guidedRestClock">${formatRest(remaining)}</div><button class="rest-skip" type="button" id="guidedSkipRest" aria-label="Skip rest">Skip →</button></div><div class="rest-progress"><div id="restProgressBar" style="width:${100*remaining/Math.max(1,g.restLength||rest)}%"></div></div></div>`:`<div class="rest-status">${g.restFinished||g.restUntil?'✓ Rest complete · ':'✓ '}Ready for set ${pos.index+1}</div><span class="hide" id="guidedRestClock">Ready</span>`}<div class="guided-card" id="guidedSwipeArea"><div class="guided-setbar" aria-label="Choose a set">${arr.map((r,i)=>`<button type="button" data-guide-set="${i}" class="${r.done?'done-chip ':''}${pos.index===i?'selected-chip':''}" aria-pressed="${pos.index===i}">${r.done?'✓ ':''}Set ${i+1}</button>`).join('')}</div><div class="guided-focus"><div class="guided-focus-heading"><b>Set ${pos.index+1} of ${arr.length}</b><span>${s.done?'✓ Recorded':''}</span></div><div class="guided-inputs"><div><label class="guided-field-label" for="guidedWeight">WEIGHT ${body?'':'('+esc(ex.unit)+(!weightStack(ex)&&['lateral','front','curls','hammer','splitSquat'].includes(ex.id)?' / hand':'')+')'}</label>${body?'<div class="guided-bw">Bodyweight</div>':`<div class="guided-adjust"><button type="button" data-guide-adjust="weight" data-dir="-1" aria-label="Decrease weight">−</button><input id="guidedWeight" type="number" inputmode="decimal" min="0" step="any" data-guided-field="weight" value="${s.weight??''}" placeholder="${esc(ex.unit)}"><button type="button" data-guide-adjust="weight" data-dir="1" aria-label="Increase weight">+</button></div>`}</div><div><label class="guided-field-label" for="guidedReps">REPS</label><div class="guided-adjust"><button type="button" data-guide-adjust="reps" data-dir="-1" aria-label="Decrease reps">−</button><input id="guidedReps" type="number" inputmode="numeric" min="1" max="100" step="1" data-guided-field="reps" value="${s.reps??''}" placeholder="0"><button type="button" data-guide-adjust="reps" data-dir="1" aria-label="Increase reps">+</button></div></div></div><p id="guideValidation" class="guided-error hide" role="alert"></p></div><details class="podcast-exercise-details" open><summary>Exercise guide · English</summary>${visualPanel(ex)}${ex.note?`<div class="note" dir="auto">${esc(ex.note)}</div>`:''}</details></div>`;
  out+=progressionMarkup(ex,arr)+nextUpMarkup(ex,arr,true);
  }
  document.getElementById('guidedContent').innerHTML=out;syncPodcastView();
@@ -1563,7 +1550,7 @@ function renderGuided(){if(!state.guided?.active)return;normaliseGuided();const 
   picker.value=pos.id;
  }
  document.getElementById('guidedPrevious').disabled=ids.length<2;document.getElementById('guidedNext').disabled=ids.length<2;
- const primary=document.getElementById('guidedPrimary');primary.textContent=finished?'Finish & save':'✓ Complete set';primary.disabled=!ids.length;
+ const primary=document.getElementById('guidedPrimary');primary.textContent=finished?(cardioDraft().stage==='done'?'Finish & save':'Start cardio'):'✓ Complete set';primary.disabled=!ids.length;
  document.getElementById('guidedFinish').classList.toggle('hide',finished);
  document.getElementById('guidedUndo').disabled=!g.lastAction;document.getElementById('guidedUndo').style.opacity=g.lastAction?'1':'.45';
  refreshRest(true);}
@@ -1572,10 +1559,10 @@ function sessionsFor(id){return state.history.flatMap(s=>{const e=s.entries.find
 function svgChart(points,unit){if(points.length<2)return '<p>Save at least two sessions with this exercise to see a trend line.</p>';const values=points.slice(-12).map(p=>p.weight),min=Math.min(...values),max=Math.max(...values),span=Math.max(1,max-min),W=600,H=205,left=35,right=20,top=16,bottom=35;let xy=values.map((v,i)=>[left+i*(W-left-right)/Math.max(1,values.length-1),top+(max-v)/span*(H-top-bottom)]);let line=xy.map((p,i)=>(i?'L':'M')+p.join(',')).join(' ');let guides=[0,0.5,1].map(t=>{let y=top+t*(H-top-bottom),v=max-t*span;return `<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="#e4e9ed"/><text x="${left-8}" y="${y+4}" text-anchor="end" class="chartlabel">${fmt(v)}</text>`;}).join('');let dots=xy.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#188b7e"><title>${fmt(values[i])} ${esc(unit)} · ${datestr(points.slice(-12)[i].date)}</title></circle>`).join('');return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Recorded top set weight trend: ${values.map(v=>`${v} ${unit}`).join(', ')}">${guides}<path d="${line}" stroke="#188b7e" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>${dots}<text x="${W-right}" y="${H-7}" class="chartlabel" text-anchor="end">Last ${values.length} sessions · top set ${esc(unit)}</text></svg>`;}
 let selectedExercise='squat';
 function renderProgress(){const all=[...BASE,...state.custom];if(!getEx(selectedExercise))selectedExercise='squat';const ex=getEx(selectedExercise),sessions=sessionsFor(selectedExercise);let options=all.map(x=>`<option value="${esc(x.id)}" ${x.id===selectedExercise?'selected':''}>${esc(getEx(x.id).name)}</option>`).join('');
- let out=`<div class="sectionHead"><div><h2>Progress & history</h2></div><button class="btn" type="button" id="exportProgress">Export backup</button></div><div class="split"><section class="panel"><h3>Exercise progress</h3><label class="fieldlabel" for="exSelector">Choose exercise</label><select id="exSelector" class="field">${options}</select><p>${esc(ex.name)} · current target ${ex.sets} × ${ex.min}–${ex.max}${ex.unit==='bodyweight'?'':' · '+ex.unit}</p>${sessions.length?`<div style="font-size:25px;font-weight:800;margin:14px 0 8px">${ex.unit==='bodyweight'?fmt(sessions.at(-1).reps[0])+' reps':fmt(sessions.at(-1).weight)+' '+ex.unit}</div>`:''}${ex.unit==='bodyweight'?'<p>Bodyweight exercise: see the reps history below.</p>':svgChart(sessions,ex.unit)}<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="color:#708298;text-align:left"><th style="padding:8px 4px">Date</th><th>Top weight</th><th>Reps by set</th></tr></thead><tbody>${sessions.slice(-8).reverse().map(s=>`<tr style="border-top:1px solid #edf0f4"><td style="padding:10px 4px;white-space:nowrap">${datestr(s.date)}</td><td>${ex.unit==='bodyweight'?'BW':fmt(s.weight)+' '+esc(ex.unit)}</td><td>${s.reps.map(fmt).join(' / ')}</td></tr>`).join('')||'<tr><td colspan="3" style="padding:12px 4px;color:#8896a5">No sessions for this exercise.</td></tr>'}</tbody></table></div></section><section class="panel"><h3>Workout history</h3>${state.history.length?state.history.slice().reverse().slice(0,25).map(s=>{const n=s.entries.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),exs=s.entries.filter(e=>e.sets.some(y=>y.done)).length;return `<div class="historyItem"><div><div class="historyTitle">${esc(DAYS[s.day]?.label??s.day)}</div><div class="historySub">${datestr(s.date)} · ${exs} exercises · ${n} sets</div></div><button class="btn ghost tiny danger" data-delete="${esc(s.id)}" type="button">Delete</button></div>`;}).join(''):'<div class="empty">No workouts saved yet.</div>'}</section></div><div class="utility"><button type="button" class="btn" id="importProgress">Import backup</button><button type="button" class="btn" id="backToWorkout">← Back to workout</button></div>`;
+ let out=`<div class="sectionHead"><div><h2>Progress & history</h2></div><button class="btn" type="button" id="exportProgress">Export backup</button></div><div class="split"><section class="panel"><h3>Exercise progress</h3><label class="fieldlabel" for="exSelector">Choose exercise</label><select id="exSelector" class="field">${options}</select><p>${esc(ex.name)} · current target ${ex.sets} × ${ex.min}–${ex.max}${ex.unit==='bodyweight'?'':' · '+ex.unit}</p>${sessions.length?`<div style="font-size:25px;font-weight:800;margin:14px 0 8px">${ex.unit==='bodyweight'?fmt(sessions.at(-1).reps[0])+' reps':fmt(sessions.at(-1).weight)+' '+ex.unit}</div>`:''}${ex.unit==='bodyweight'?'<p>Bodyweight exercise: see the reps history below.</p>':svgChart(sessions,ex.unit)}<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="color:#708298;text-align:left"><th style="padding:8px 4px">Date</th><th>Top weight</th><th>Reps by set</th></tr></thead><tbody>${sessions.slice(-8).reverse().map(s=>`<tr style="border-top:1px solid #edf0f4"><td style="padding:10px 4px;white-space:nowrap">${datestr(s.date)}</td><td>${ex.unit==='bodyweight'?'BW':fmt(s.weight)+' '+esc(ex.unit)}</td><td>${s.reps.map(fmt).join(' / ')}</td></tr>`).join('')||'<tr><td colspan="3" style="padding:12px 4px;color:#8896a5">No sessions for this exercise.</td></tr>'}</tbody></table></div></section><section class="panel"><h3>Workout history</h3>${state.history.length?state.history.slice().reverse().slice(0,25).map(s=>{const n=s.entries.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),exs=s.entries.filter(e=>e.sets.some(y=>y.done)).length;return `<div class="historyItem"><div><div class="historyTitle">${esc(DAYS[s.day]?.label??s.day)}</div><div class="historySub">${datestr(s.date)} · ${exs} exercises · ${n} sets${s.cardio?.cardio?' · '+Math.round(s.cardio.cardio/60)+' min cardio':''}</div></div><button class="btn ghost tiny danger" data-delete="${esc(s.id)}" type="button">Delete</button></div>`;}).join(''):'<div class="empty">No workouts saved yet.</div>'}</section></div><div class="utility"><button type="button" class="btn" id="importProgress">Import backup</button><button type="button" class="btn" id="backToWorkout">← Back to workout</button></div>`;
  document.getElementById('progressContent').innerHTML=out;}
 function render(){renderWorkout();setPage(page);}
-function resetDraft(){if(!confirm(`Reset the ${DAYS[day].label} draft? Saved workout history will not be affected.`))return;delete state.drafts[day];if(state.draftBaselines)delete state.draftBaselines[day];persist();renderWorkout();toast('Draft reset from your latest saved weights.');}
+function resetDraft(){if(!confirm(`Reset the ${DAYS[day].label} draft? Saved workout history will not be affected.`))return;delete state.drafts[day];if(state.cardioDrafts)delete state.cardioDrafts[day];if(state.draftBaselines)delete state.draftBaselines[day];persist();renderWorkout();toast('Draft reset from your latest saved weights.');}
 function guideFieldsSaveIfActive(){if(state.guided?.active&&page==='workout')guideFieldsSave();}
 function handleClick(ev){const b=ev.target.closest('button');if(!b)return;
  if(b.id==='openExerciseOrder'){openExerciseOrder();return;}
@@ -1597,7 +1584,7 @@ function handleClick(ev){const b=ev.target.closest('button');if(!b)return;
  if(b.id==='startGuided'){startGuided();return;}if(b.id==='toggleHipMachine'){if(countDone().done){toast('Finish or reset this workout before changing hip machines.');return;}state.prefs.totalHip=!state.prefs.totalHip;persist();renderWorkout();return;}
  if(b.id==='guidedExit'||b.id==='guidedExitAlt'){exitGuided();return;}
  if(b.id==='guidedFinish'){finishGuidedEarly();return;}
- if(b.id==='guidedPrimary'||b.id==='guidedSave'){guideComplete();return;}
+ if(b.id==='toggleCardioTimer'){toggleStageTimer();return;}if(b.id==='extendCardio'){extendCardio();return;}if(b.id==='resetCardioTimer'){const t=stageTimer();t.start=0;t.elapsed=0;persist();renderGuided();return;}if(b.id==='guidedPrimary'||b.id==='guidedSave'){guideComplete();return;}
  if(b.id==='guidedUndo'){undoGuide();return;}
  if(b.id==='guidedNext'){guideExercise(1);return;}
  if(b.id==='guidedPrevious'){guideExercise(-1);return;}
